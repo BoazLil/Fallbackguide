@@ -11,17 +11,20 @@ export async function POST(request: Request) {
       name?: string;
       email?: string;
       useCase?: string;
+      platforms?: string[];
     };
 
-    const name = body.name?.trim() || "";
+    const platforms = Array.isArray(body.platforms)
+      ? body.platforms
+          .map((value) => String(value || "").trim())
+          .filter(Boolean)
+      : [];
+    const name = body.name?.trim() || "TTYBOT website request";
     const email = body.email?.trim().toLowerCase() || "";
-    const useCase = body.useCase?.trim() || "";
+    const useCase = body.useCase?.trim() || (platforms.length ? `Platforms: ${platforms.join(", ")}` : "Website signup");
 
-    if (!name || !email || !useCase) {
-      return NextResponse.json(
-        { message: "Please complete every field before requesting access." },
-        { status: 400 },
-      );
+    if (!email) {
+      return NextResponse.json({ message: "Please enter your email before requesting access." }, { status: 400 });
     }
 
     if (!isValidEmail(email)) {
@@ -36,7 +39,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({
-      message: "Request received. We'll contact you with pilot access and hardware options.",
+      message: "Request logged. We'll send your platform link as soon as it opens.",
     });
   } catch {
     return NextResponse.json(
