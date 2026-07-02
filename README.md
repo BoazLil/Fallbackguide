@@ -1,10 +1,10 @@
-# ArkOne / ARK-7
+# ArkOne
 
 Local-first survival intelligence for off-grid use.
 
 ## Current Site
 
-This repo currently contains the first public landing page for ARK-7, the ArkOne concept for offline survival guidance. It is a Next.js marketing site with:
+This repo currently contains the first public landing page for ArkOne, the offline guidance concept for survival, preparedness, and continuity. It is a Next.js marketing site with:
 
 - a homepage focused on the offline survival product story
 - a pilot-access request form

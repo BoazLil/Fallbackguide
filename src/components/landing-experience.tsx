@@ -435,7 +435,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
 
             <div aria-label="Interactive signal demonstration" className="console reveal" id="console-demo">
               <div className="console-head">
-                <span className="tag mono">FIELD TERMINAL // ARK-7</span>
+                <span className="tag mono">FIELD TERMINAL // ARKONE</span>
                 <span className="clock mono">{clock}</span>
               </div>
 
@@ -456,7 +456,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
               </div>
 
               <div className="row">
-                <span className="k">ARK-7 STATUS</span>
+                <span className="k">ARKONE STATUS</span>
                 <span className="pill mono">OPERATIONAL</span>
               </div>
 
@@ -583,7 +583,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
           <div className="wrap demo-wrap">
             <div className="section-head reveal center-head">
               <div className="eyebrow centered">Live preview · No connection</div>
-              <h2>This is ARK-7 with the internet switched off</h2>
+              <h2>This is ArkOne with the internet switched off</h2>
               <p>
                 Every answer below is served from the on-device model and cached guides. Watch it work
                 while mobile data, Wi-Fi, and Bluetooth all read <span className="ember">disabled</span>.
@@ -598,7 +598,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                     <circle cx="12" cy="20" fill="var(--ember)" r="1" stroke="none" />
                   </svg>
                   <span className="wm">
-                    ARK-7<span className="sub">OFFLINE MODE</span>
+                    ARKONE<span className="sub">OFFLINE MODE</span>
                   </span>
                 </div>
                 <div className="app-badges">
