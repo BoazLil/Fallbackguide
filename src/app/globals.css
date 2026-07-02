@@ -1138,6 +1138,36 @@ input[type="range"]::-moz-range-thumb {
   gap: 16px;
 }
 
+.community-stats-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.community-stats-copy {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at top left, rgb(147 169 106 / 10%), transparent 24%),
+    linear-gradient(180deg, #15170f, #101107);
+}
+
+.community-stats-copy h3 {
+  margin: 12px 0 10px;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.02;
+}
+
+.community-stats-copy p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--ash);
+  font-size: 15px;
+}
+
 .community-feature-card {
   display: flex;
   align-items: center;
@@ -1176,7 +1206,6 @@ input[type="range"]::-moz-range-thumb {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 18px;
 }
 
 .community-home-stat {
@@ -1186,7 +1215,7 @@ input[type="range"]::-moz-range-thumb {
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgb(255 255 255 / 4%);
+  background: linear-gradient(180deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2%));
 }
 
 .community-home-stat strong {
@@ -2262,7 +2291,8 @@ footer nav a:hover {
 
   .grid-5,
   .plat,
-  .community-routes-grid {
+  .community-routes-grid,
+  .community-stats-panel {
     grid-template-columns: 1fr;
   }
 
@@ -2278,6 +2308,11 @@ footer nav a:hover {
   .community-feature-card {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .community-stats-copy,
+  .community-feature-card {
+    padding: 22px 20px;
   }
 
   .community-feature-actions {
@@ -2405,6 +2440,10 @@ footer nav a:hover {
   }
 
   .community-feature-card {
+    padding: 20px 18px;
+  }
+
+  .community-stats-copy {
     padding: 20px 18px;
   }
 

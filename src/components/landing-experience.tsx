@@ -767,6 +767,34 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                 groups, public forums, and local discovery paths that match the way people actually prep.
               </p>
             </div>
+            <div className="community-stats-panel reveal">
+              <div className="community-stats-copy">
+                <div className="community-route-label mono">MORE STATS</div>
+                <h3>See how much of the directory is already mapped.</h3>
+                <p>
+                  The homepage now surfaces the size of the network up front, so you can see the
+                  scope before dropping into featured cities and deeper links.
+                </p>
+              </div>
+              <div className="community-home-stats" aria-label="Community directory stats">
+                <article className="community-home-stat">
+                  <strong>{communityCities.length}</strong>
+                  <span>metros covered</span>
+                </article>
+                <article className="community-home-stat">
+                  <strong>{communityDefinitions.length}</strong>
+                  <span>community types</span>
+                </article>
+                <article className="community-home-stat">
+                  <strong>{nationalHubs.length}</strong>
+                  <span>national hubs</span>
+                </article>
+                <article className="community-home-stat">
+                  <strong>{totalCommunityLinks}</strong>
+                  <span>outbound links</span>
+                </article>
+              </div>
+            </div>
             {featuredCommunity ? (
               <div className="community-feature-card reveal">
                 <div>
@@ -790,24 +818,6 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                 </div>
               </div>
             ) : null}
-            <div className="community-home-stats reveal" aria-label="Community directory stats">
-              <article className="community-home-stat">
-                <strong>{communityCities.length}</strong>
-                <span>metros covered</span>
-              </article>
-              <article className="community-home-stat">
-                <strong>{communityDefinitions.length}</strong>
-                <span>community types</span>
-              </article>
-              <article className="community-home-stat">
-                <strong>{nationalHubs.length}</strong>
-                <span>national hubs</span>
-              </article>
-              <article className="community-home-stat">
-                <strong>{totalCommunityLinks}</strong>
-                <span>outbound links</span>
-              </article>
-            </div>
             <div className="community-routes-grid">
               <a className="community-route-card reveal" href="/communities">
                 <span className="community-route-label mono">DIRECTORY</span>
