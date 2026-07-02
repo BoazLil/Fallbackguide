@@ -46,7 +46,8 @@ a {
 .content-grid,
 .visual-story-grid,
 .dual-panel,
-.access-panel {
+.access-panel,
+.download-panel {
   display: grid;
   gap: 24px;
 }
@@ -66,7 +67,8 @@ a {
 .info-panel,
 .quote-panel,
 .access-form,
-.stats-band {
+.stats-band,
+.download-card {
   border: 1px solid var(--line);
   background: var(--panel);
   backdrop-filter: blur(14px);
@@ -79,7 +81,8 @@ a {
 .quote-panel,
 .access-form,
 .info-panel,
-.story-card {
+.story-card,
+.download-card {
   border-radius: 28px;
 }
 
@@ -321,9 +324,43 @@ button:hover {
 
 .content-grid,
 .visual-story-grid,
-.access-panel {
+.access-panel,
+.download-panel {
   grid-template-columns: 0.9fr 1.1fr;
   margin-top: 28px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.download-card {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.download-kicker {
+  margin: 0;
+  color: var(--accent-2);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.download-link {
+  margin-top: 4px;
+  width: 100%;
+  text-align: center;
+}
+
+.download-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 .section-copy {
@@ -497,8 +534,10 @@ button:disabled {
   .visual-story-grid,
   .dual-panel,
   .access-panel,
+  .download-panel,
   .form-grid,
-  .feature-grid {
+  .feature-grid,
+  .download-grid {
     grid-template-columns: 1fr;
   }
 
@@ -529,7 +568,8 @@ button:disabled {
   .access-form,
   .info-panel,
   .feature-card,
-  .story-card {
+  .story-card,
+  .download-card {
     border-radius: 22px;
   }
 
@@ -540,7 +580,8 @@ button:disabled {
   .info-panel,
   .feature-card,
   .access-form,
-  .story-card {
+  .story-card,
+  .download-card {
     padding: 22px;
   }
 

@@ -2,6 +2,13 @@ import Image from "next/image";
 
 import { AccessForm } from "@/components/access-form";
 
+const iosUrl = process.env.NEXT_PUBLIC_ARKONE_IOS_URL || "#access";
+const androidUrl = process.env.NEXT_PUBLIC_ARKONE_ANDROID_URL || "#access";
+const webUrl = process.env.NEXT_PUBLIC_ARKONE_WEB_URL || "#access";
+const hasIosUrl = Boolean(process.env.NEXT_PUBLIC_ARKONE_IOS_URL);
+const hasAndroidUrl = Boolean(process.env.NEXT_PUBLIC_ARKONE_ANDROID_URL);
+const hasWebUrl = Boolean(process.env.NEXT_PUBLIC_ARKONE_WEB_URL);
+
 const featureCards = [
   {
     title: "Offline by default",
@@ -35,6 +42,30 @@ const stack = [
   "Operator-facing UI that favors clarity, big actions, and fast decision support",
 ];
 
+const entryPoints = [
+  {
+    title: "iPhone / iPad",
+    copy: "Download the iOS build from the App Store for the mobile field version.",
+    href: iosUrl,
+    label: hasIosUrl ? "Download on the App Store" : "Request iOS access",
+    note: hasIosUrl ? "Best for daily carry, travel kits, and fast field access." : "Store link gets dropped in as soon as the listing is ready.",
+  },
+  {
+    title: "Android",
+    copy: "Install the Android build from Google Play for rugged and backup devices.",
+    href: androidUrl,
+    label: hasAndroidUrl ? "Get it on Google Play" : "Request Android access",
+    note: hasAndroidUrl ? "Good fit for field phones, backup handsets, and wider hardware choice." : "Play Store link gets dropped in as soon as the listing is ready.",
+  },
+  {
+    title: "Desktop Web",
+    copy: "Open the browser version on a laptop or desktop when a bigger screen is better.",
+    href: webUrl,
+    label: hasWebUrl ? "Open the web app" : "Request desktop access",
+    note: hasWebUrl ? "Designed for planning, setup, and longer operating sessions." : "Desktop web URL gets dropped in as soon as the hosted app is ready.",
+  },
+];
+
 export default function HomePage() {
   return (
     <main className="page-shell">
@@ -44,21 +75,22 @@ export default function HomePage() {
           <h1>When the networks fail, your guidance still shows up.</h1>
           <p className="hero-text">
             ARK-7 is an offline survival intelligence system for off-grid living, homesteading,
-            preparedness, and field response. It keeps practical AI guidance available when the cloud
-            is gone, power is limited, and decisions still have to be made.
+            preparedness, and field response. Use it on iPhone, Android, or desktop web depending on
+            the situation, while keeping the product centered on practical guidance when normal
+            connectivity fails.
           </p>
           <div className="hero-actions">
-            <a className="primary-link" href="#access">
-              Request early access
+            <a className="primary-link" href="#download">
+              Choose your device
             </a>
             <a className="secondary-link" href="#system">
               See how it works
             </a>
           </div>
           <ul className="signal-strip" aria-label="product highlights">
-            <li>Offline model</li>
+            <li>iPhone + Android</li>
+            <li>Desktop web access</li>
             <li>Local knowledge packs</li>
-            <li>Low-power modes</li>
             <li>Field-ready UX</li>
           </ul>
         </div>
@@ -108,12 +140,37 @@ export default function HomePage() {
           <span className="stat-label">Normal, low-power, emergency</span>
         </div>
         <div>
-          <span className="stat-value">0 cloud</span>
-          <span className="stat-label">Core answers stay local</span>
+          <span className="stat-value">3 platforms</span>
+          <span className="stat-label">iOS, Android, desktop web</span>
         </div>
         <div>
           <span className="stat-value">1 job</span>
           <span className="stat-label">Keep useful guidance alive</span>
+        </div>
+      </section>
+
+      <section className="download-panel" id="download">
+        <div className="section-copy">
+          <p className="eyebrow">Access options</p>
+          <h2>Choose the version that fits the device in front of you.</h2>
+          <p>
+            The project needs a clear public website, direct mobile download paths for iPhone and
+            Android, and a browser-based path for users working from a laptop or desktop machine.
+          </p>
+        </div>
+
+        <div className="download-grid">
+          {entryPoints.map((entry) => (
+            <article className="download-card" key={entry.title}>
+              <p className="download-kicker">{entry.title}</p>
+              <h3>{entry.label}</h3>
+              <p>{entry.copy}</p>
+              <a className="primary-link download-link" href={entry.href}>
+                {entry.label}
+              </a>
+              <p className="download-note">{entry.note}</p>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -218,8 +275,8 @@ export default function HomePage() {
           <p className="eyebrow">Early access</p>
           <h2>Request a pilot slot.</h2>
           <p>
-            Tell us how you plan to use ARK-7 and we&apos;ll follow up with access details, deployment
-            options, and the right knowledge-pack starting point.
+            Tell us how you plan to use ARK-7 and we&apos;ll follow up with access details, platform
+            options, deployment choices, and the right knowledge-pack starting point.
           </p>
         </div>
         <AccessForm />

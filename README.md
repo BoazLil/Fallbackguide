@@ -18,6 +18,9 @@ Copy `.env.example` to `.env.local` and fill in the values you actually want to 
 Key variables:
 
 - `ARKONE_SITE_URL`
+- `NEXT_PUBLIC_ARKONE_IOS_URL`
+- `NEXT_PUBLIC_ARKONE_ANDROID_URL`
+- `NEXT_PUBLIC_ARKONE_WEB_URL`
 - `ARKONE_SUPABASE_URL`
 - `ARKONE_SUPABASE_SERVICE_ROLE_KEY`
 - `ARKONE_SUPABASE_TABLE`
