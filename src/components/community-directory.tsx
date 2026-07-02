@@ -279,6 +279,9 @@ export function CommunityDirectory() {
             <p className="mono">
               TEMPLATE: <a href="/city-guide-template.md">/city-guide-template.md</a>
             </p>
+            <p className="mono">
+              LEGAL: <a href="/privacy">/privacy</a> · <a href="/terms">/terms</a>
+            </p>
           </div>
           <div className="fd-maint">
             <h4>Why this exists</h4>

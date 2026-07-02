@@ -523,6 +523,14 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                   </svg>
                   Web app
                 </a>
+                <a className="btn" href="/communities">
+                  <svg fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+                    <path d="M4 20V8l8-4 8 4v12" />
+                    <path d="M8 20v-5h8v5" />
+                    <path d="M7 11h10" />
+                  </svg>
+                  Communities
+                </a>
               </div>
               <form className="hero-capture" onSubmit={handleHeroSubmit}>
                 <label className="hero-capture-label" htmlFor="heroEmail">
@@ -723,6 +731,41 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
           </div>
         </section>
 
+        <section className="section community-routes-section" id="communities-cta">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <div className="eyebrow">Find your people</div>
+              <h2>Community links should not be buried in the footer.</h2>
+              <p>
+                Explore the national hubs, jump straight into the city directory, or open the full
+                communities map before you download the app.
+              </p>
+            </div>
+            <div className="community-routes-grid">
+              <a className="community-route-card reveal" href="/communities">
+                <span className="community-route-label mono">DIRECTORY</span>
+                <h3>Open the full communities map</h3>
+                <p>Browse all supported metros, region filters, and local discovery links in one place.</p>
+              </a>
+              <a className="community-route-card reveal" href="/communities#national">
+                <span className="community-route-label mono">OPEN LINKS</span>
+                <h3>Start with national hubs</h3>
+                <p>Read logged-out Reddit communities and public forums before you go local.</p>
+              </a>
+              <a className="community-route-card reveal" href="/communities#cities">
+                <span className="community-route-label mono">CITY GUIDES</span>
+                <h3>Jump into U.S. city pages</h3>
+                <p>Search the city directory and open local Reddit, Facebook, and meetup discovery links.</p>
+              </a>
+              <a className="community-route-card reveal" href="/communities#vet">
+                <span className="community-route-label mono">SAFETY CHECK</span>
+                <h3>Read groups before you join them</h3>
+                <p>Use the vetting checklist so you find useful people instead of noise, scams, or fear loops.</p>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="section platforms-section" id="get">
           <div className="wrap">
             <div className="section-head reveal">
@@ -836,6 +879,8 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
               <a href="#preview">Preview</a>
               <a href="#get">Get the app</a>
               <a href="/communities">US communities</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/terms">Terms</a>
               <a href="#access">Early access</a>
             </nav>
           </div>
@@ -843,7 +888,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
             <a className="domain" href="https://ttybot.com">
               <span className="mono">ttybot.com</span> — Talk To Your Bot, offline.
             </a>
-            <span className="foot-copy mono">AN ARKONE PRODUCT · © 2026</span>
+            <span className="foot-copy mono">AN ARKONE PRODUCT · © 2026 · <a href="/privacy">PRIVACY</a> · <a href="/terms">TERMS</a></span>
           </div>
         </div>
       </footer>
