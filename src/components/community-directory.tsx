@@ -33,6 +33,15 @@ const regionToneClass: Record<RegionCode, string> = {
 export function CommunityDirectory() {
   const [activeRegion, setActiveRegion] = useState<"ALL" | RegionCode>("ALL");
   const [query, setQuery] = useState("");
+  const totalDirectoryLinks = useMemo(() => {
+    return (
+      nationalHubs.length +
+      communityCities.reduce((total, city) => {
+        const links = buildSearchLinks(city);
+        return total + links.open.length + links.gated.length;
+      }, 0)
+    );
+  }, []);
 
   const filteredCities = useMemo(() => {
     return communityCities.filter((city) => {
@@ -64,6 +73,24 @@ export function CommunityDirectory() {
             sign in.
           </p>
           <div className="fd-coord">SCOPE: 60 U.S. METROS · CATEGORIES: 6 · UPDATED: JULY 2026</div>
+          <div className="fd-stats" aria-label="Directory stats">
+            <article className="fd-stat-card">
+              <strong>{communityCities.length}</strong>
+              <span>metros covered</span>
+            </article>
+            <article className="fd-stat-card">
+              <strong>{communityDefinitions.length}</strong>
+              <span>community types</span>
+            </article>
+            <article className="fd-stat-card">
+              <strong>{nationalHubs.length}</strong>
+              <span>national hubs</span>
+            </article>
+            <article className="fd-stat-card">
+              <strong>{totalDirectoryLinks}</strong>
+              <span>outbound links</span>
+            </article>
+          </div>
         </div>
       </header>
 

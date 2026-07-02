@@ -2,6 +2,8 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 
+import { buildSearchLinks, communityCities, communityDefinitions, nationalHubs, regionLabels } from "@/lib/community-cities";
+
 type LandingExperienceProps = {
   androidUrl: string;
   iosUrl: string;
@@ -63,6 +65,7 @@ const demoConversation: QuestionAnswer[] = [
 ];
 
 const platformChips = ["iOS", "Android", "Desktop web"];
+const featuredCommunitySlugs = ["boise", "nashville", "tampa", "Denver", "Portland"];
 
 const initialFormState: FormState = { status: "idle", message: "" };
 
@@ -85,11 +88,22 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [formState, setFormState] = useState<FormState>(initialFormState);
   const appRef = useRef<HTMLElement | null>(null);
+  const totalCommunityLinks =
+    nationalHubs.length +
+    communityCities.reduce((total, city) => {
+      const links = buildSearchLinks(city);
+      return total + links.open.length + links.gated.length;
+    }, 0);
+  const featuredCommunities = featuredCommunitySlugs
+    .map((slug) => communityCities.find((city) => city.slug === slug))
+    .filter((city): city is (typeof communityCities)[number] => Boolean(city));
+  const [featuredCommunityIndex, setFeaturedCommunityIndex] = useState(0);
 
   const litBars = Math.max(0, Math.round(signal / 20));
   const networkState = signal > 66 ? "ONLINE" : signal > 20 ? "DEGRADED" : "OFFLINE";
   const sourceLabel =
     signal <= 20 ? "SOURCE: LOCAL AI MODEL · CACHED" : "SOURCE: CACHED SURVIVAL GUIDE";
+  const featuredCommunity = featuredCommunities[featuredCommunityIndex % featuredCommunities.length];
 
   useEffect(() => {
     const updateClock = () => {
@@ -249,6 +263,18 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (featuredCommunities.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setFeaturedCommunityIndex((current) => (current + 1) % featuredCommunities.length);
+    }, 3600);
+
+    return () => window.clearInterval(intervalId);
+  }, [featuredCommunities.length]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -735,11 +761,52 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
           <div className="wrap">
             <div className="section-head reveal">
               <div className="eyebrow">Find your people</div>
-              <h2>Community links should not be buried in the footer.</h2>
+              <h2>Start with the people already sharing skills, land knowledge, and local signal.</h2>
               <p>
-                Explore the national hubs, jump straight into the city directory, or open the full
-                communities map before you download the app.
+                The directory is built to help you move from broad national communities into real city
+                groups, public forums, and local discovery paths that match the way people actually prep.
               </p>
+            </div>
+            {featuredCommunity ? (
+              <div className="community-feature-card reveal">
+                <div>
+                  <div className="community-route-label mono">FEATURED COMMUNITY ROTATION</div>
+                  <h3>
+                    {featuredCommunity.city}, {featuredCommunity.state}
+                  </h3>
+                  <p>
+                    Currently surfacing <strong>{featuredCommunity.city}</strong> in the{" "}
+                    {regionLabels[featuredCommunity.region]} mix. Jump into its city page, then branch
+                    into Reddit, Facebook groups, and meetup discovery from there.
+                  </p>
+                </div>
+                <div className="community-feature-actions">
+                  <a className="btn primary" href={`/communities/${featuredCommunity.slug}`}>
+                    Open {featuredCommunity.city}
+                  </a>
+                  <a className="btn" href="/communities#cities">
+                    Browse all city pages
+                  </a>
+                </div>
+              </div>
+            ) : null}
+            <div className="community-home-stats reveal" aria-label="Community directory stats">
+              <article className="community-home-stat">
+                <strong>{communityCities.length}</strong>
+                <span>metros covered</span>
+              </article>
+              <article className="community-home-stat">
+                <strong>{communityDefinitions.length}</strong>
+                <span>community types</span>
+              </article>
+              <article className="community-home-stat">
+                <strong>{nationalHubs.length}</strong>
+                <span>national hubs</span>
+              </article>
+              <article className="community-home-stat">
+                <strong>{totalCommunityLinks}</strong>
+                <span>outbound links</span>
+              </article>
             </div>
             <div className="community-routes-grid">
               <a className="community-route-card reveal" href="/communities">
