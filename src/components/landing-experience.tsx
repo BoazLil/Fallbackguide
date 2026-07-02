@@ -387,6 +387,122 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                 be trusted. <strong>TTYBOT</strong> runs on-device, so you keep practical answers,
                 maps, and decision support with no service, no Wi-Fi, and no signal.
               </p>
+              <div className="hero-chat-preview reveal" id="preview">
+                <div className="hero-preview-copy">
+                  <div className="eyebrow">Live preview · No connection</div>
+                  <h2>Watch the question-and-answer flow before you download</h2>
+                  <p>
+                    This is the product simulation itself: ask a survival question, get a practical
+                    answer back, and see how ArkOne behaves when the network drops out.
+                  </p>
+                </div>
+
+                <section aria-label="Offline survival assistant preview" className="app hero-app" ref={appRef}>
+                  <div className="app-bar">
+                    <div className="app-logo">
+                      <svg className="wifi-off" fill="none" strokeWidth="1.8" viewBox="0 0 24 24">
+                        <path d="M2 2l20 20M8.5 16.5a5 5 0 015-1M5 12.5a10 10 0 018-2.3M2 8.8A15 15 0 0110 6.2M20.5 9a15 15 0 00-4-2.4" />
+                        <circle cx="12" cy="20" fill="var(--ember)" r="1" stroke="none" />
+                      </svg>
+                      <span className="wm">
+                        ARKONE<span className="sub">OFFLINE MODE</span>
+                      </span>
+                    </div>
+                    <div className="app-badges">
+                      <div className="abadge">
+                        <svg fill="none" strokeWidth="1.8" viewBox="0 0 24 24">
+                          <path d="M2 2l20 20M5 12.5a10 10 0 018-2.3M8.5 16.5a5 5 0 015-1" />
+                          <circle cx="12" cy="20" fill="var(--ember)" r="1" stroke="none" />
+                        </svg>
+                        <span className="t">
+                          <b>OFFLINE</b>
+                          <span>No connection</span>
+                        </span>
+                      </div>
+                      <div className="abadge">
+                        <svg fill="none" strokeWidth="1.8" viewBox="0 0 24 24">
+                          <path d="M2 2l20 20M4 9a15 15 0 016-2.6M20.5 9a15 15 0 00-4-2.4M8.5 16.5a5 5 0 015-1" />
+                        </svg>
+                        <span className="t">
+                          <b>DISCONNECTED</b>
+                          <span>All networks offline</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="app-body">
+                    <aside className="app-side">
+                      <div className="newchat">
+                        <svg fill="none" strokeWidth="2" viewBox="0 0 24 24">
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        New Chat
+                      </div>
+                      <ul className="navlist">
+                        <li className="active">Survival</li>
+                        <li>Shelter</li>
+                        <li>Water</li>
+                        <li>Food</li>
+                        <li>First Aid</li>
+                        <li>Energy</li>
+                        <li>Tools</li>
+                        <li>Navigation</li>
+                        <li>Logbook</li>
+                      </ul>
+                    </aside>
+
+                    <div className="app-chat">
+                      <div className="chat-title">Survival Q&amp;A</div>
+                      <div className="stream">
+                        {chatMessages.map((message, index) => (
+                          <div className={`msg show ${message.kind}`} key={`${message.kind}-${index}-${message.text}`}>
+                            <span className="av">{message.kind === "q" ? "Q" : "A"}</span>
+                            <span className="bub">{message.text}</span>
+                          </div>
+                        ))}
+                        <div className={`typing ${typing ? "show" : ""}`}>
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      </div>
+                      <div className="composer">
+                        <span className={`txt ${composerActive ? "" : "empty"}`}>
+                          {composerText}
+                          {composerActive ? <span className="caret" /> : null}
+                        </span>
+                        <span className="send">
+                          <svg strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+
+                    <aside className="app-rail">
+                      <div className="disc pulse">
+                        <svg className="bigwifi" fill="none" strokeWidth="1.6" viewBox="0 0 24 24">
+                          <path d="M2 2l20 20M8.5 16.5a5 5 0 015-1M5 12.5a10 10 0 018-2.3M2 8.8A15 15 0 0110 6.2M20.5 9a15 15 0 00-4-2.4" />
+                          <circle cx="12" cy="20" fill="#4A4E55" r="1.1" stroke="none" />
+                        </svg>
+                        <h4>Disconnected</h4>
+                        <p>All features available offline. No internet connection.</p>
+                      </div>
+                      <div className="odata">
+                        <h5>OFFLINE DATA</h5>
+                        <div className="oitem">Offline Maps</div>
+                        <div className="oitem">Survival Guide</div>
+                        <div className="oitem">Field Manual</div>
+                        <div className="oitem">Medical Guide</div>
+                      </div>
+                    </aside>
+                  </div>
+                </section>
+                <p className="demo-note hero-demo-note">
+                  RESPONSES COME FROM THE LOCAL AI MODEL · NOTHING LEAVES YOUR DEVICE
+                </p>
+              </div>
               <div className="cta-row">
                 <a className="btn primary" href="#ios">
                   <svg fill="currentColor" viewBox="0 0 24 24">
@@ -576,123 +692,6 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                 <p className="mono">ARKONE v1.4.7 · OFFLINE MODE · ARK MESH READY · LOCAL-FIRST GUIDANCE ENGINE</p>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="demo" id="preview">
-          <div className="wrap demo-wrap">
-            <div className="section-head reveal center-head">
-              <div className="eyebrow centered">Live preview · No connection</div>
-              <h2>This is ArkOne with the internet switched off</h2>
-              <p>
-                Every answer below is served from the on-device model and cached guides. Watch it work
-                while mobile data, Wi-Fi, and Bluetooth all read <span className="ember">disabled</span>.
-              </p>
-            </div>
-
-            <section aria-label="Offline survival assistant preview" className="app reveal" ref={appRef}>
-              <div className="app-bar">
-                <div className="app-logo">
-                  <svg className="wifi-off" fill="none" strokeWidth="1.8" viewBox="0 0 24 24">
-                    <path d="M2 2l20 20M8.5 16.5a5 5 0 015-1M5 12.5a10 10 0 018-2.3M2 8.8A15 15 0 0110 6.2M20.5 9a15 15 0 00-4-2.4" />
-                    <circle cx="12" cy="20" fill="var(--ember)" r="1" stroke="none" />
-                  </svg>
-                  <span className="wm">
-                    ARKONE<span className="sub">OFFLINE MODE</span>
-                  </span>
-                </div>
-                <div className="app-badges">
-                  <div className="abadge">
-                    <svg fill="none" strokeWidth="1.8" viewBox="0 0 24 24">
-                      <path d="M2 2l20 20M5 12.5a10 10 0 018-2.3M8.5 16.5a5 5 0 015-1" />
-                      <circle cx="12" cy="20" fill="var(--ember)" r="1" stroke="none" />
-                    </svg>
-                    <span className="t">
-                      <b>OFFLINE</b>
-                      <span>No connection</span>
-                    </span>
-                  </div>
-                  <div className="abadge">
-                    <svg fill="none" strokeWidth="1.8" viewBox="0 0 24 24">
-                      <path d="M2 2l20 20M4 9a15 15 0 016-2.6M20.5 9a15 15 0 00-4-2.4M8.5 16.5a5 5 0 015-1" />
-                    </svg>
-                    <span className="t">
-                      <b>DISCONNECTED</b>
-                      <span>All networks offline</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="app-body">
-                <aside className="app-side">
-                  <div className="newchat">
-                    <svg fill="none" strokeWidth="2" viewBox="0 0 24 24">
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                    New Chat
-                  </div>
-                  <ul className="navlist">
-                    <li className="active">Survival</li>
-                    <li>Shelter</li>
-                    <li>Water</li>
-                    <li>Food</li>
-                    <li>First Aid</li>
-                    <li>Energy</li>
-                    <li>Tools</li>
-                    <li>Navigation</li>
-                    <li>Logbook</li>
-                  </ul>
-                </aside>
-
-                <div className="app-chat">
-                  <div className="chat-title">Survival Q&amp;A</div>
-                  <div className="stream">
-                    {chatMessages.map((message, index) => (
-                      <div className={`msg show ${message.kind}`} key={`${message.kind}-${index}-${message.text}`}>
-                        <span className="av">{message.kind === "q" ? "Q" : "A"}</span>
-                        <span className="bub">{message.text}</span>
-                      </div>
-                    ))}
-                    <div className={`typing ${typing ? "show" : ""}`}>
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                  </div>
-                  <div className="composer">
-                    <span className={`txt ${composerActive ? "" : "empty"}`}>
-                      {composerText}
-                      {composerActive ? <span className="caret" /> : null}
-                    </span>
-                    <span className="send">
-                      <svg strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
-                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-
-                <aside className="app-rail">
-                  <div className="disc pulse">
-                    <svg className="bigwifi" fill="none" strokeWidth="1.6" viewBox="0 0 24 24">
-                      <path d="M2 2l20 20M8.5 16.5a5 5 0 015-1M5 12.5a10 10 0 018-2.3M2 8.8A15 15 0 0110 6.2M20.5 9a15 15 0 00-4-2.4" />
-                      <circle cx="12" cy="20" fill="#4A4E55" r="1.1" stroke="none" />
-                    </svg>
-                    <h4>Disconnected</h4>
-                    <p>All features available offline. No internet connection.</p>
-                  </div>
-                  <div className="odata">
-                    <h5>OFFLINE DATA</h5>
-                    <div className="oitem">Offline Maps</div>
-                    <div className="oitem">Survival Guide</div>
-                    <div className="oitem">Field Manual</div>
-                    <div className="oitem">Medical Guide</div>
-                  </div>
-                </aside>
-              </div>
-            </section>
-            <p className="demo-note">RESPONSES COME FROM THE LOCAL AI MODEL · NOTHING LEAVES YOUR DEVICE</p>
           </div>
         </section>
 

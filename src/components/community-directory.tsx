@@ -13,6 +13,23 @@ import {
 
 const allRegionOptions: Array<"ALL" | RegionCode> = ["ALL", "NE", "S", "MW", "MTN", "PAC"];
 
+const definitionToneClass: Record<string, string> = {
+  PREP: "fd-def-prep",
+  HMSTD: "fd-def-hmstd",
+  OFFGRD: "fd-def-offgrd",
+  SRVL: "fd-def-srvl",
+  PERMA: "fd-def-perma",
+  AID: "fd-def-aid",
+};
+
+const regionToneClass: Record<RegionCode, string> = {
+  NE: "fd-region-ne",
+  S: "fd-region-s",
+  MW: "fd-region-mw",
+  MTN: "fd-region-mtn",
+  PAC: "fd-region-pac",
+};
+
 export function CommunityDirectory() {
   const [activeRegion, setActiveRegion] = useState<"ALL" | RegionCode>("ALL");
   const [query, setQuery] = useState("");
@@ -62,7 +79,7 @@ export function CommunityDirectory() {
           </p>
           <div className="fd-defs">
             {communityDefinitions.map((item) => (
-              <article className="fd-def" key={item.tag}>
+              <article className={`fd-def ${definitionToneClass[item.tag] ?? ""}`} key={item.tag}>
                 <h3>
                   {item.name}
                   <span className="fd-tag">{item.tag}</span>
@@ -124,7 +141,7 @@ export function CommunityDirectory() {
               {allRegionOptions.map((code) => (
                 <button
                   aria-pressed={activeRegion === code}
-                  className="fd-chip"
+                  className={`fd-chip ${code === "ALL" ? "fd-chip-all" : regionToneClass[code]}`}
                   key={code}
                   onClick={() => setActiveRegion(code)}
                   type="button"
@@ -155,11 +172,13 @@ export function CommunityDirectory() {
               filteredCities.map((city, index) => {
                 const links = buildSearchLinks(city);
                 return (
-                  <details className="fd-station" key={`${city.city}-${city.state}`}>
+                  <details className={`fd-station ${regionToneClass[city.region]}`} key={`${city.city}-${city.state}`}>
                     <summary>
                       <div>
                         <h3>{city.city}</h3>
-                        <div className="fd-st">{city.state} · {regionLabels[city.region]}</div>
+                        <div className="fd-st">
+                          {city.state} · <span className="fd-region-pill">{regionLabels[city.region]}</span>
+                        </div>
                       </div>
                       <div className="fd-node mono">
                         NODE {String(index + 1).padStart(3, "0")}
