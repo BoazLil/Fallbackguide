@@ -1,0 +1,33 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="48" fill="#0B0D10"/>
+  <rect x="40" y="40" width="1120" height="820" rx="40" fill="url(#bg)"/>
+  <rect x="104" y="118" width="992" height="664" rx="30" fill="#11161C" stroke="#2F3942" stroke-width="4"/>
+  <rect x="140" y="154" width="920" height="592" rx="22" fill="#0F1419"/>
+  <rect x="168" y="184" width="398" height="260" rx="22" fill="#141B22" stroke="#2F3942"/>
+  <rect x="590" y="184" width="442" height="260" rx="22" fill="#141B22" stroke="#2F3942"/>
+  <rect x="168" y="468" width="864" height="232" rx="22" fill="#141B22" stroke="#2F3942"/>
+  <text x="196" y="238" fill="#FFD08A" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">OFFLINE STATUS</text>
+  <text x="196" y="300" fill="#F3EFE8" font-family="Arial, sans-serif" font-size="72" font-weight="700">READY</text>
+  <text x="196" y="350" fill="#B8B2A8" font-family="Arial, sans-serif" font-size="26">Local model active</text>
+  <text x="196" y="388" fill="#B8B2A8" font-family="Arial, sans-serif" font-size="26">Battery-preserving mode engaged</text>
+  <text x="622" y="238" fill="#FFD08A" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">FIELD MODULES</text>
+  <text x="622" y="300" fill="#F3EFE8" font-family="Arial, sans-serif" font-size="32" font-weight="700">Water  Shelter  Medical</text>
+  <text x="622" y="348" fill="#F3EFE8" font-family="Arial, sans-serif" font-size="32" font-weight="700">Navigation  Power  Comms</text>
+  <text x="622" y="396" fill="#B8B2A8" font-family="Arial, sans-serif" font-size="24">Works without a cloud roundtrip</text>
+  <text x="196" y="532" fill="#FFD08A" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">MISSION SNAPSHOT</text>
+  <text x="196" y="588" fill="#F3EFE8" font-family="Arial, sans-serif" font-size="30" font-weight="700">Homestead outage protocol loaded</text>
+  <text x="196" y="632" fill="#B8B2A8" font-family="Arial, sans-serif" font-size="24">Priority order: power, water, perimeter, medical, food storage.</text>
+  <text x="196" y="676" fill="#B8B2A8" font-family="Arial, sans-serif" font-size="24">Knowledge packs: manuals, radios, repair notes, maps, livestock SOPs.</text>
+  <circle cx="980" cy="582" r="52" fill="#1F2A33"/>
+  <circle cx="980" cy="582" r="16" fill="#F97316"/>
+  <circle cx="980" cy="658" r="24" fill="#1F2A33"/>
+  <circle cx="980" cy="658" r="8" fill="#FFD08A"/>
+  <rect x="418" y="806" width="364" height="16" rx="8" fill="#20262D"/>
+  <rect x="442" y="810" width="316" height="8" rx="4" fill="#3B4650"/>
+  <defs>
+    <linearGradient id="bg" x1="600" y1="40" x2="600" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#161A1F"/>
+      <stop offset="1" stop-color="#0A0C0F"/>
+    </linearGradient>
+  </defs>
+</svg>

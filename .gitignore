@@ -1,0 +1,17 @@
+# Local models and large artifacts
+models/*
+!models/.gitkeep
+knowledge/indexes/*
+state/*
+
+# Common local output
+.DS_Store
+*.log
+*.sqlite
+*.db
+*.tmp
+.env
+.env.*
+.vercel/
+node_modules/
+.next/
