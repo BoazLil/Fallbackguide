@@ -1,19 +1,25 @@
 import { isBackofficeAuthenticated, isBackofficeConfigured } from "@/lib/backoffice-auth";
 
-import { loginAction } from "../actions";
+import { loginAction, requestOtpAction } from "../actions";
 
 export const dynamic = "force-dynamic";
 
 type BackofficeLoginPageProps = {
   searchParams?: {
+    email?: string;
     error?: string;
+    mail_error?: string;
+    sent?: string;
   };
 };
 
 export default async function BackofficeLoginPage({ searchParams }: BackofficeLoginPageProps) {
   const configured = isBackofficeConfigured();
   const authenticated = await isBackofficeAuthenticated();
+  const email = String(searchParams?.email || "").trim().toLowerCase();
   const hasError = searchParams?.error === "1";
+  const hasMailError = searchParams?.mail_error === "1";
+  const sent = searchParams?.sent === "1";
 
   if (authenticated) {
     return (
@@ -38,23 +44,58 @@ export default async function BackofficeLoginPage({ searchParams }: BackofficeLo
         <section className="apply-card backoffice-login-card">
           <div className="eyebrow">Backoffice</div>
           <h1>Internal review login</h1>
-          <p>Use the shared backoffice password from the environment settings for this project.</p>
+          <p>Use your approved email to request a one-time login code.</p>
           {!configured ? (
             <p className="quiz-message error">
-              Backoffice auth is not configured yet. Set `ARKONE_BACKOFFICE_PASSWORD` and
-              `ARKONE_BACKOFFICE_SESSION_SECRET` first.
+              Backoffice auth is not configured yet. Set `ARKONE_SUPABASE_URL`,
+              `ARKONE_SUPABASE_SERVICE_ROLE_KEY`, `ARKONE_BACKOFFICE_SESSION_SECRET`, and
+              MailerSend first.
             </p>
           ) : null}
-          {hasError ? <p className="quiz-message error">Incorrect password.</p> : null}
-          <form action={loginAction} className="backoffice-login-form">
+          {sent ? (
+            <p className="quiz-message">
+              If <strong>{email || "that email"}</strong> is approved, a one-time code has been sent.
+            </p>
+          ) : null}
+          {hasMailError ? <p className="quiz-message error">Could not send login code right now.</p> : null}
+          {hasError ? <p className="quiz-message error">Invalid or expired code.</p> : null}
+          <form action={requestOtpAction} className="backoffice-login-form">
             <label>
-              Password
-              <input name="password" required type="password" />
+              Email
+              <input
+                autoCapitalize="none"
+                autoComplete="email"
+                defaultValue={email}
+                name="email"
+                required
+                type="email"
+              />
             </label>
             <button className="btn primary" disabled={!configured} type="submit">
-              Sign in
+              Email me a code
             </button>
           </form>
+
+          {sent ? (
+            <form action={loginAction} className="backoffice-login-form">
+              <input name="email" type="hidden" value={email} />
+              <label>
+                One-time code
+                <input
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                  maxLength={6}
+                  name="otp"
+                  pattern="[0-9]{6}"
+                  required
+                  type="text"
+                />
+              </label>
+              <button className="btn primary" disabled={!configured} type="submit">
+                Verify code
+              </button>
+            </form>
+          ) : null}
         </section>
       </div>
     </main>

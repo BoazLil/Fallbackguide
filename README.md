@@ -25,7 +25,8 @@ Key variables:
 - `ARKONE_SUPABASE_URL`
 - `ARKONE_SUPABASE_SERVICE_ROLE_KEY`
 - `ARKONE_SUPABASE_TABLE`
-- `ARKONE_BACKOFFICE_PASSWORD`
+- `ARKONE_BACKOFFICE_ACCESS_TABLE`
+- `ARKONE_BACKOFFICE_OTP_TABLE`
 - `ARKONE_BACKOFFICE_SESSION_SECRET`
 - `ARKONE_MAILERSEND_API_TOKEN`
 - `ARKONE_MAILERSEND_FROM_EMAIL`
@@ -50,14 +51,18 @@ Without Supabase configured:
 2. Run `docs/pilot-requests.sql` in the Supabase SQL editor.
 3. Copy the project URL into `ARKONE_SUPABASE_URL`.
 4. Copy the service-role key into `ARKONE_SUPABASE_SERVICE_ROLE_KEY`.
-5. Set `ARKONE_BACKOFFICE_PASSWORD` and `ARKONE_BACKOFFICE_SESSION_SECRET`.
-6. Set the MailerSend env vars so the site can send the thank-you and update emails.
-7. Add the same env vars in Vercel for production.
+5. Run the `backoffice_access_list` and `backoffice_login_otps` setup in `docs/pilot-requests.sql`.
+6. Set `ARKONE_BACKOFFICE_SESSION_SECRET`.
+7. Set the MailerSend env vars so the site can send applicant emails and backoffice OTP codes.
+8. Add the same env vars in Vercel for production.
 
 After that:
 
 - public applicants use `/apply`
 - internal review happens at `/backoffice/login`
+- backoffice login requires an approved email from `backoffice_access_list`
+- approved reviewers receive a one-time login code by email
+- OTP codes expire in 10 minutes, resend is throttled, and repeated bad guesses are limited
 - the backoffice stores status, notes, and TestFlight/install links
 - intake sends an automated receipt email when MailerSend is configured
 - the backoffice can send invite and update emails

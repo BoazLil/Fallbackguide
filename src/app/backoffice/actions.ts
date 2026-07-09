@@ -3,15 +3,29 @@
 import { redirect } from "next/navigation";
 
 import { applicantStatuses, updateApplicantReview } from "@/lib/access-store";
-import { clearBackofficeSession, createBackofficeSession } from "@/lib/backoffice-auth";
+import { clearBackofficeSession, createBackofficeSession, requestBackofficeOtp } from "@/lib/backoffice-auth";
 import { isMailerConfigured, sendApplicantInviteEmail, sendApplicantUpdateEmail } from "@/lib/mailer";
 
-export async function loginAction(formData: FormData) {
-  const password = String(formData.get("password") || "");
+export async function requestOtpAction(formData: FormData) {
+  const email = String(formData.get("email") || "").trim();
+
   try {
-    await createBackofficeSession(password);
+    await requestBackofficeOtp(email);
   } catch {
-    redirect("/backoffice/login?error=1");
+    redirect(`/backoffice/login?mail_error=1&email=${encodeURIComponent(email)}`);
+  }
+
+  redirect(`/backoffice/login?sent=1&email=${encodeURIComponent(email)}`);
+}
+
+export async function loginAction(formData: FormData) {
+  const email = String(formData.get("email") || "").trim();
+  const otp = String(formData.get("otp") || "").trim();
+
+  try {
+    await createBackofficeSession(email, otp);
+  } catch {
+    redirect(`/backoffice/login?error=1&sent=1&email=${encodeURIComponent(email)}`);
   }
 
   redirect("/backoffice");

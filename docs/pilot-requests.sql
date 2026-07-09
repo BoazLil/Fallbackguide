@@ -68,3 +68,31 @@ where full_name = '' or primary_use_case = '';
 
 create unique index if not exists pilot_requests_email_key
   on public.pilot_requests (email);
+
+create table if not exists public.backoffice_access_list (
+  email text primary key,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create table if not exists public.backoffice_login_otps (
+  email text primary key,
+  code_hash text not null,
+  expires_at timestamptz not null,
+  attempts integer not null default 0,
+  last_sent_at timestamptz not null default timezone('utc', now()),
+  used_at timestamptz,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+alter table public.backoffice_login_otps
+  add column if not exists attempts integer not null default 0;
+
+alter table public.backoffice_login_otps
+  add column if not exists last_sent_at timestamptz not null default timezone('utc', now());
+
+insert into public.backoffice_access_list (email)
+values
+  ('boaz@ownplay.co'),
+  ('tomer@ownplay.co'),
+  ('alexander@ownplay.co')
+on conflict (email) do nothing;

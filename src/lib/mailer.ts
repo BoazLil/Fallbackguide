@@ -153,3 +153,30 @@ export async function sendApplicantUpdateEmail({
     html: `<p>Hi ${safeName},</p><p>${safeBody}</p><p>- ArkOne</p>`,
   });
 }
+
+export async function sendBackofficeOtpEmail({
+  code,
+  email,
+}: {
+  code: string;
+  email: string;
+}) {
+  const safeEmail = escapeHtml(email);
+
+  return sendMail({
+    toEmail: email,
+    toName: email,
+    subject: "Your ArkOne backoffice login code",
+    text:
+      `Your ArkOne backoffice one-time code is: ${code}\n\n` +
+      `It expires in 10 minutes.\n\n` +
+      `If you did not request this code, you can ignore this email.\n\n` +
+      `- ArkOne`,
+    html:
+      `<p>Your ArkOne backoffice one-time code is:</p>` +
+      `<p style="font-size:28px;font-weight:700;letter-spacing:0.12em;">${escapeHtml(code)}</p>` +
+      `<p>It expires in 10 minutes.</p>` +
+      `<p>If you did not request this code for <strong>${safeEmail}</strong>, you can ignore this email.</p>` +
+      `<p>- ArkOne</p>`,
+  });
+}
