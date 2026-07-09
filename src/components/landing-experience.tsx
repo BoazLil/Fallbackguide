@@ -28,14 +28,13 @@ type ChatMessage = {
 };
 
 type MediaFeature = {
-  eyebrow: string;
-  fallbackImage: string;
-  title: string;
-  videoCaption: string;
-  videoLabel: string;
-  videoPoster: string;
-  videoSrc?: string;
+  alt: string;
+  badge: string;
   body: string;
+  caption: string;
+  eyebrow: string;
+  image: string;
+  title: string;
 };
 
 const consoleQas: QuestionAnswer[] = [
@@ -80,37 +79,64 @@ const platformChips = ["iOS", "Android", "Desktop web"];
 const featuredCommunitySlugs = ["boise", "nashville", "tampa", "denver", "portland"];
 const mediaFeatures: MediaFeature[] = [
   {
-    eyebrow: "FIELD READY",
-    fallbackImage: "/generated/arkone-hero.png",
-    title: "Built for the moments when signal confidence disappears.",
-    videoCaption: "Drop `/public/generated/arkone-hero-loop.mp4` in place to turn this panel live.",
-    videoLabel: "Hero motion slot",
-    videoPoster: "/generated/arkone-hero.png",
-    videoSrc: undefined,
+    alt: "A resilient off-grid homestead at blue hour with two people standing outside a cabin",
+    badge: "EDITORIAL STILL",
     body:
-      "The promise is simple: keep the model, the guidance, and the interface close enough to trust when the network is the thing you can no longer trust.",
+      "A serious off-grid property should read as lived-in, useful, and self-sufficient. This is the emotional center of ArkOne's world: calm people, real systems, and no dependence on the grid staying polite.",
+    caption: "Blue-hour homestead · solar + water + heat + local guidance",
+    eyebrow: "HOMESTEAD READY",
+    image: "/generated/arkone-homestead-hero.jpg",
+    title: "Built for the moments when self-reliance stops being hypothetical.",
   },
   {
+    alt: "Three civilians working under a roadside canopy after a storm with maps and basic field gear",
+    badge: "APPROVED STILL",
+    body:
+      "This is the continuity story in plain terms: not apocalypse theater, not tactical cosplay, just ordinary people trying to stay useful when the road is wet, the power is unstable, and clear guidance matters.",
+    caption: "Civilian mutual-aid roadside support · dusk after a storm",
     eyebrow: "CONTINUITY FIRST",
-    fallbackImage: "/generated/arkone-story.png",
-    title: "Less app-store fluff. More practical companionship under pressure.",
-    videoCaption: "Ready for a product story reel, walkthrough clip, or field-scene montage.",
-    videoLabel: "Story motion slot",
-    videoPoster: "/generated/arkone-story.png",
-    videoSrc: undefined,
-    body:
-      "The people applying for access are not browsing for novelty. They’re looking for something they can carry into the ugly edge cases and still use.",
+    image: "/generated/arkone-roadside-mutual-aid.jpg",
+    title: "The product should feel like practical companionship under pressure.",
   },
   {
-    eyebrow: "DEVICE WALKTHROUGH",
-    fallbackImage: "/generated/arkone-hero.png",
-    title: "Show the offline flow, not just the polished still frame.",
-    videoCaption: "Use this slot for a real product demo once you have a captured app walkthrough.",
-    videoLabel: "Demo motion slot",
-    videoPoster: "/generated/arkone-hero.png",
-    videoSrc: undefined,
+    alt: "A solo off-grid traveler using ArkOne inside a van in a remote desert pullout at night",
+    badge: "DEVICE STORY",
     body:
-      "This section is meant for the moment you have the actual product interaction on video: open the app, ask a question, cut the network, and show it still answering.",
+      "The offline assistant becomes believable when it is shown in the place it is meant to earn trust: one person, one vehicle, one remote stop, and no expectation that a signal will save the situation.",
+    caption: "Remote van workflow · low light · local model still answering",
+    eyebrow: "OFFLINE IN MOTION",
+    image: "/generated/arkone-van-demo.jpg",
+    title: "Show the product in the quiet places where connectivity has already disappeared.",
+  },
+  {
+    alt: "A family-scale off-grid property with greenhouse, pump wall, and morning maintenance work",
+    badge: "FIELD SYSTEMS",
+    body:
+      "ArkOne also needs to belong in the rhythm of daily property work: water filtration, greenhouse routines, cold weather, backup power, and the kind of practical chores that make preparedness feel normal instead of theatrical.",
+    caption: "Morning systems check · greenhouse + pump wall + stored water",
+    eyebrow: "FAMILY SYSTEMS",
+    image: "/generated/arkone-family-systems.jpg",
+    title: "Preparedness should feel domestic, disciplined, and fully real.",
+  },
+  {
+    alt: "Two civilians at a cold alpine roadside support stop with restrained gear and a slim antenna mast",
+    badge: "EDGE CASE",
+    body:
+      "The alpine scene covers the harsher edge case without drifting into operator fantasy. It keeps the tone human-first while still signaling that ArkOne is meant to stay useful beyond suburban comfort.",
+    caption: "High-country support stop · cold air · restrained field setup",
+    eyebrow: "REMOTE SUPPORT",
+    image: "/generated/arkone-alpine-support.jpg",
+    title: "Remote terrain is part of the story, but the people stay the point.",
+  },
+  {
+    alt: "A detailed still life of ArkOne-style field tools on a rough wooden table",
+    badge: "DETAIL FRAME",
+    body:
+      "The still life gives the page a tactile close-up: batteries, radios, paper maps, mugs, gloves, and weathered surfaces. It helps the brand feel premium without pretending the environment is clean or abstract.",
+    caption: "Tactile kit detail · maps + radio + power + field notes",
+    eyebrow: "KIT DETAIL",
+    image: "/generated/arkone-field-kit-still-life.jpg",
+    title: "The material world matters as much as the interface.",
   },
 ];
 
@@ -125,35 +151,10 @@ function makeLink(url: string) {
 }
 
 function FeatureMedia({ feature }: { feature: MediaFeature }) {
-  if (feature.videoSrc) {
-    return (
-      <div className="visual-video-shell">
-        <video
-          aria-label={feature.videoLabel}
-          autoPlay
-          className="visual-video"
-          loop
-          muted
-          playsInline
-          poster={feature.videoPoster}
-        >
-          <source src={feature.videoSrc} type="video/mp4" />
-        </video>
-        <div className="visual-video-badge mono">VIDEO</div>
-      </div>
-    );
-  }
-
   return (
     <div className="visual-fallback-shell">
-      <Image
-        alt={feature.title}
-        height={920}
-        priority={false}
-        src={feature.fallbackImage}
-        width={1280}
-      />
-      <div className="visual-video-badge mono">VIDEO SLOT READY</div>
+      <Image alt={feature.alt} height={920} priority={false} src={feature.image} width={1280} />
+      <div className="visual-video-badge mono">{feature.badge}</div>
     </div>
   );
 }
@@ -713,7 +714,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                     <div className="community-route-label mono">{feature.eyebrow}</div>
                     <h3>{feature.title}</h3>
                     <p>{feature.body}</p>
-                    <p className="visual-caption mono">{feature.videoCaption}</p>
+                    <p className="visual-caption mono">{feature.caption}</p>
                   </div>
                 </article>
               ))}

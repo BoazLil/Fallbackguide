@@ -40,7 +40,7 @@ export default function ApplyPage({ searchParams }: ApplyPageProps) {
                 alt="ArkOne field continuity visual"
                 height={920}
                 priority={false}
-                src="/generated/arkone-story.png"
+                src="/generated/arkone-roadside-mutual-aid.jpg"
                 width={1280}
               />
             </div>
