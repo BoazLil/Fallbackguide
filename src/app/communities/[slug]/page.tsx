@@ -34,11 +34,11 @@ export default function CommunityCityPage({ params }: { params: { slug: string }
           <p className="communities-meta">{regionLabels[city.region]} region</p>
           <a
             className="btn primary"
-            href={`https://www.reddit.com/r/${city.slug}/`}
+            href={links.public[0]?.url || "/communities"}
             rel="noreferrer"
-            target="_blank"
+            target={links.public[0]?.url ? "_blank" : undefined}
           >
-            Open the local subreddit
+            Start with public search
           </a>
         </div>
       </section>
@@ -47,9 +47,9 @@ export default function CommunityCityPage({ params }: { params: { slug: string }
         <div className="wrap">
           <div className="community-links-grid">
             <div className="community-link-card">
-              <h2>No sign-in needed</h2>
+              <h2>Verified public</h2>
               <div className="fd-links">
-                {links.open.map((link) => (
+                {links.public.map((link) => (
                   <a href={link.url} key={link.label} rel="noreferrer" target="_blank">
                     {link.label}
                   </a>
@@ -57,9 +57,19 @@ export default function CommunityCityPage({ params }: { params: { slug: string }
               </div>
             </div>
             <div className="community-link-card">
-              <h2>May ask you to sign in</h2>
+              <h2>Login-gated</h2>
               <div className="fd-links">
                 {links.gated.map((link) => (
+                  <a href={link.url} key={link.label} rel="noreferrer" target="_blank">
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="community-link-card">
+              <h2>Blocked or unverifiable</h2>
+              <div className="fd-links">
+                {links.blocked.map((link) => (
                   <a href={link.url} key={link.label} rel="noreferrer" target="_blank">
                     {link.label}
                   </a>

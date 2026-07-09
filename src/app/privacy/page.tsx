@@ -19,14 +19,14 @@ const sections = [
   {
     title: "Information we collect",
     body: [
-      "If you request access or ask for a download link, we may collect the email address you submit, the platform choices you select, a label describing the request, and the time the request was created.",
+      "If you apply for pilot access or ask for a download link, we may collect your name, email address, social profile link, platform choices, location, device details, written answers about your background or use case, review notes tied to the request, and the time the request was created or updated.",
       "Like most websites, the site and its hosting providers may also process standard technical data such as IP address, browser type, device information, request logs, and basic diagnostic or security records needed to serve the site.",
     ],
   },
   {
     title: "How we use information",
     body: [
-      "We use submitted contact information to log access requests, organize platform interest, respond when a release path opens, and operate or improve the ArkOne launch flow.",
+      "We use submitted contact and application information to review pilot applicants, organize platform interest, decide who to invite, send TestFlight or other install links, respond when a release path opens, and operate or improve the ArkOne launch flow.",
       "Technical information is used to host, secure, monitor, troubleshoot, and improve the site, and to prevent abuse or misuse of the access request system.",
     ],
   },
@@ -54,7 +54,7 @@ const sections = [
   {
     title: "Your choices",
     body: [
-      "You can choose not to submit your email or platform interest information, but that means we may not be able to send you a release or download link later.",
+      "You can choose not to submit your application details or platform interest information, but that means we may not be able to review you or send a release or download link later.",
       "If you want a submitted access request reviewed, corrected, or deleted, use the contact path made available through the ArkOne / TTYBOT service or reply through the release communication channel you used with us.",
     ],
   },
@@ -62,7 +62,7 @@ const sections = [
     title: "Security",
     body: [
       "We use reasonable administrative and technical measures appropriate to a launch-stage website, but no online system can guarantee absolute security.",
-      "You should avoid sending sensitive personal information through the access request form, because the site is intended for launch interest and platform access requests, not for confidential communications.",
+      "You should avoid sending sensitive personal information through the access request form, because the site is intended for launch qualification and platform access requests, not for confidential communications.",
     ],
   },
   {
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
       intro="This page explains what information the ArkOne / TTYBOT website collects, how it is used, and what happens when you submit an access request."
       sections={[...sections]}
       title="Privacy Policy"
-      updatedLabel="Effective date: July 2, 2026"
+      updatedLabel="Effective date: July 7, 2026"
     />
   );
 }

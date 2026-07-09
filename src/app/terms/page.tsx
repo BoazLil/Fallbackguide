@@ -33,7 +33,7 @@ const sections = [
   {
     title: "Access requests and submissions",
     body: [
-      "If you submit an email address or other launch-request information, you agree that the information you provide is yours to submit and is accurate to the best of your knowledge.",
+      "If you submit an email address, social profile, or other launch-request information, you agree that the information you provide is yours to submit and is accurate to the best of your knowledge.",
       "You may not use the access flow to send unlawful, abusive, misleading, spam, or automated submissions, or to interfere with the operation of the site.",
     ],
   },
@@ -86,7 +86,7 @@ export default function TermsPage() {
       intro="These terms govern use of the ArkOne / TTYBOT website, its product information, its access-request flow, and its linked community directory."
       sections={[...sections]}
       title="Terms of Use"
-      updatedLabel="Effective date: July 2, 2026"
+      updatedLabel="Effective date: July 7, 2026"
     />
   );
 }

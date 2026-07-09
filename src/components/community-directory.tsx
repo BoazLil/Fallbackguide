@@ -38,10 +38,18 @@ export function CommunityDirectory() {
       nationalHubs.length +
       communityCities.reduce((total, city) => {
         const links = buildSearchLinks(city);
-        return total + links.open.length + links.gated.length;
+        return total + links.public.length + links.gated.length + links.blocked.length;
       }, 0)
     );
   }, []);
+  const accessibleNationalHubs = useMemo(
+    () => nationalHubs.filter((hub) => hub.access === "public"),
+    [],
+  );
+  const blockedNationalHubs = useMemo(
+    () => nationalHubs.filter((hub) => hub.access === "blocked"),
+    [],
+  );
 
   const filteredCities = useMemo(() => {
     return communityCities.filter((city) => {
@@ -125,20 +133,30 @@ export function CommunityDirectory() {
         <div className="wrap">
           <div className="fd-sec-head">
             <span className="fd-sec-num">02</span>
-            <h2>National hubs — open without an account</h2>
+            <h2>National hubs — verified by access status</h2>
           </div>
           <p className="fd-sec-note">
-            Large, established communities you can read logged-out. Good for skills and vocabulary
-            before you search locally.
+            The public ones are safe to browse directly. The blocked ones may exist, but they did not
+            expose readable pages from the audit environment, so they are not labeled as open.
           </p>
           <div className="fd-national">
-            {nationalHubs.map((hub) => (
+            {accessibleNationalHubs.map((hub) => (
               <a href={hub.url} key={hub.name} rel="noreferrer" target="_blank">
                 <span className="fd-kind">{hub.kind}</span>
                 <span className="fd-name">{hub.name}</span>
                 <span className="fd-desc">{hub.description}</span>
               </a>
             ))}
+          </div>
+          <div className="fd-audit-block">
+            <h3>Blocked or anti-bot in the audit environment</h3>
+            <div className="fd-links fd-links-blocked">
+              {blockedNationalHubs.map((hub) => (
+                <a href={hub.url} key={hub.name} rel="noreferrer" target="_blank">
+                  {hub.name}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -182,11 +200,15 @@ export function CommunityDirectory() {
           <div className="fd-legend">
             <span>
               <span className="fd-dot fd-open" />
-              No sign-in needed
+              Verified public
             </span>
             <span>
               <span className="fd-dot fd-gated" />
-              May ask you to sign in
+              Login-gated
+            </span>
+            <span>
+              <span className="fd-dot fd-blocked" />
+              Blocked or unverifiable
             </span>
           </div>
 
@@ -216,18 +238,17 @@ export function CommunityDirectory() {
 
                     <div className="fd-guide">
                       <p className="fd-orient">
-                        Start in <b>r/{city.slug}</b> and search it for <span className="mono">prepping</span>,{" "}
-                        <span className="mono">homestead</span>, or <span className="mono">off grid</span> —
-                        local threads and recurring groups usually surface there first.
+                        Start with the public search links first, then move into gated platforms only if
+                        the open web confirms there is a real local community worth following.
                       </p>
 
                       <div className="fd-lgroup">
                         <div className="fd-h">
                           <span className="fd-dot fd-open" />
-                          No sign-in needed
+                          Verified public
                         </div>
                         <div className="fd-links">
-                          {links.open.map((link) => (
+                          {links.public.map((link) => (
                             <a href={link.url} key={link.label} rel="noreferrer" target="_blank">
                               {link.label}
                             </a>
@@ -238,7 +259,7 @@ export function CommunityDirectory() {
                       <div className="fd-lgroup gated">
                         <div className="fd-h">
                           <span className="fd-dot fd-gated" />
-                          May ask you to sign in
+                          Login-gated
                         </div>
                         <div className="fd-links">
                           {links.gated.map((link) => (
@@ -249,9 +270,23 @@ export function CommunityDirectory() {
                         </div>
                       </div>
 
+                      <div className="fd-lgroup blocked">
+                        <div className="fd-h">
+                          <span className="fd-dot fd-blocked" />
+                          Blocked or unverifiable
+                        </div>
+                        <div className="fd-links">
+                          {links.blocked.map((link) => (
+                            <a href={link.url} key={link.label} rel="noreferrer" target="_blank">
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+
                       <p className="fd-editor">
-                        <b>Editor&apos;s note:</b> replace this with a link to your {city.city} guide once
-                        written — verified local groups, meetups, and land/water notes for the area.
+                        <b>Editor&apos;s note:</b> replace this with a true {city.city} guide once written —
+                        verified local groups, meetups, and land/water notes for the area.
                       </p>
                     </div>
                   </details>
@@ -296,8 +331,8 @@ export function CommunityDirectory() {
           <div className="fd-maint">
             <h4>Maintainer notes</h4>
             <p>
-              City links point to real subreddit addresses plus clearly-flagged sign-in options — not
-              keyword-search redirects masquerading as local communities.
+              July 2026 audit result: direct Reddit links were blocked from the current environment,
+              Facebook and Meetup were gated, and only a subset of the national forums were fully public.
             </p>
             <p>
               The strongest version of this directory is your own writing: use the city guide template

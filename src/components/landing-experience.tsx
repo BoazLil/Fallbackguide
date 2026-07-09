@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
 import { buildSearchLinks, communityCities, communityDefinitions, nationalHubs, regionLabels } from "@/lib/community-cities";
@@ -24,6 +25,17 @@ type FormState =
 type ChatMessage = {
   kind: "q" | "a";
   text: string;
+};
+
+type MediaFeature = {
+  eyebrow: string;
+  fallbackImage: string;
+  title: string;
+  videoCaption: string;
+  videoLabel: string;
+  videoPoster: string;
+  videoSrc?: string;
+  body: string;
 };
 
 const consoleQas: QuestionAnswer[] = [
@@ -65,7 +77,42 @@ const demoConversation: QuestionAnswer[] = [
 ];
 
 const platformChips = ["iOS", "Android", "Desktop web"];
-const featuredCommunitySlugs = ["boise", "nashville", "tampa", "Denver", "Portland"];
+const featuredCommunitySlugs = ["boise", "nashville", "tampa", "denver", "portland"];
+const mediaFeatures: MediaFeature[] = [
+  {
+    eyebrow: "FIELD READY",
+    fallbackImage: "/generated/arkone-hero.png",
+    title: "Built for the moments when signal confidence disappears.",
+    videoCaption: "Drop `/public/generated/arkone-hero-loop.mp4` in place to turn this panel live.",
+    videoLabel: "Hero motion slot",
+    videoPoster: "/generated/arkone-hero.png",
+    videoSrc: undefined,
+    body:
+      "The promise is simple: keep the model, the guidance, and the interface close enough to trust when the network is the thing you can no longer trust.",
+  },
+  {
+    eyebrow: "CONTINUITY FIRST",
+    fallbackImage: "/generated/arkone-story.png",
+    title: "Less app-store fluff. More practical companionship under pressure.",
+    videoCaption: "Ready for a product story reel, walkthrough clip, or field-scene montage.",
+    videoLabel: "Story motion slot",
+    videoPoster: "/generated/arkone-story.png",
+    videoSrc: undefined,
+    body:
+      "The people applying for access are not browsing for novelty. They’re looking for something they can carry into the ugly edge cases and still use.",
+  },
+  {
+    eyebrow: "DEVICE WALKTHROUGH",
+    fallbackImage: "/generated/arkone-hero.png",
+    title: "Show the offline flow, not just the polished still frame.",
+    videoCaption: "Use this slot for a real product demo once you have a captured app walkthrough.",
+    videoLabel: "Demo motion slot",
+    videoPoster: "/generated/arkone-hero.png",
+    videoSrc: undefined,
+    body:
+      "This section is meant for the moment you have the actual product interaction on video: open the app, ask a question, cut the network, and show it still answering.",
+  },
+];
 
 const initialFormState: FormState = { status: "idle", message: "" };
 
@@ -75,6 +122,40 @@ function wait(ms: number) {
 
 function makeLink(url: string) {
   return url === "#access" ? "#access" : url;
+}
+
+function FeatureMedia({ feature }: { feature: MediaFeature }) {
+  if (feature.videoSrc) {
+    return (
+      <div className="visual-video-shell">
+        <video
+          aria-label={feature.videoLabel}
+          autoPlay
+          className="visual-video"
+          loop
+          muted
+          playsInline
+          poster={feature.videoPoster}
+        >
+          <source src={feature.videoSrc} type="video/mp4" />
+        </video>
+        <div className="visual-video-badge mono">VIDEO</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="visual-fallback-shell">
+      <Image
+        alt={feature.title}
+        height={920}
+        priority={false}
+        src={feature.fallbackImage}
+        width={1280}
+      />
+      <div className="visual-video-badge mono">VIDEO SLOT READY</div>
+    </div>
+  );
 }
 
 export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperienceProps) {
@@ -92,7 +173,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
     nationalHubs.length +
     communityCities.reduce((total, city) => {
       const links = buildSearchLinks(city);
-      return total + links.open.length + links.gated.length;
+      return total + links.public.length + links.gated.length + links.blocked.length;
     }, 0);
   const featuredCommunities = featuredCommunitySlugs
     .map((slug) => communityCities.find((city) => city.slug === slug))
@@ -287,36 +368,15 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
       return;
     }
 
-    setFormState({ status: "submitting", message: "Logging your request..." });
+    setFormState({ status: "submitting", message: "Opening the qualification form..." });
+    const nextUrl = new URL("/apply", window.location.origin);
+    nextUrl.searchParams.set("email", email);
 
-    try {
-      const response = await fetch("/api/access", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          platforms: selectedPlatforms,
-        }),
-      });
-
-      const payload = (await response.json()) as { message?: string };
-
-      if (!response.ok) {
-        throw new Error(payload.message || "Unable to submit your request.");
-      }
-
-      form.reset();
-      setSelectedPlatforms([]);
-      setFormState({
-        status: "success",
-        message: payload.message || "Request logged. Watch your inbox for the release link.",
-      });
-    } catch (error) {
-      setFormState({
-        status: "error",
-        message: error instanceof Error ? error.message : "Something went wrong. Please try again.",
-      });
+    if (selectedPlatforms.length) {
+      nextUrl.searchParams.set("platforms", selectedPlatforms.join(","));
     }
+
+    window.location.href = nextUrl.toString();
   }
 
   async function handleHeroSubmit(event: FormEvent<HTMLFormElement>) {
@@ -330,36 +390,11 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
       return;
     }
 
-    setFormState({ status: "submitting", message: "Logging your request..." });
-
-    try {
-      const response = await fetch("/api/access", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          platforms: ["iOS", "Android", "Desktop web"],
-        }),
-      });
-
-      const payload = (await response.json()) as { message?: string };
-
-      if (!response.ok) {
-        throw new Error(payload.message || "Unable to submit your request.");
-      }
-
-      form.reset();
-      setFormState({
-        status: "success",
-        message: payload.message || "Request logged. We'll send your platform link as soon as it opens.",
-      });
-      document.getElementById("access")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch (error) {
-      setFormState({
-        status: "error",
-        message: error instanceof Error ? error.message : "Something went wrong. Please try again.",
-      });
-    }
+    setFormState({ status: "submitting", message: "Opening the qualification form..." });
+    const nextUrl = new URL("/apply", window.location.origin);
+    nextUrl.searchParams.set("email", email);
+    nextUrl.searchParams.set("platforms", "iOS,Android,Desktop web");
+    window.location.href = nextUrl.toString();
   }
 
   function togglePlatform(platform: string) {
@@ -560,7 +595,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
               </div>
               <form className="hero-capture" onSubmit={handleHeroSubmit}>
                 <label className="hero-capture-label" htmlFor="heroEmail">
-                  Get the download link first
+                  Start the pilot application
                 </label>
                 <div className="hero-capture-row">
                   <input
@@ -571,7 +606,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                     type="email"
                   />
                   <button className="btn primary" disabled={formState.status === "submitting"} type="submit">
-                    {formState.status === "submitting" ? "Sending..." : "Send me the link"}
+                    {formState.status === "submitting" ? "Opening..." : "Apply now"}
                   </button>
                 </div>
                 {formState.message ? (
@@ -580,7 +615,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                   </p>
                 ) : null}
               </form>
-              <p className="fineprint">Works fully offline · No account required to run · Local AI model</p>
+              <p className="fineprint">Qualification form first · TestFlight invites sent manually · Local AI model</p>
             </div>
 
             <div aria-label="Interactive signal demonstration" className="console reveal" id="console-demo">
@@ -655,6 +690,34 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
               <b> When infrastructure gets weaker, the product becomes more valuable</b> — because
               that&apos;s exactly when you need clear, fast, dependable guidance the most.
             </p>
+          </div>
+        </section>
+
+        <section className="section visual-story-section" id="visuals">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <div className="eyebrow">See the world it belongs to</div>
+              <h2>The product should feel like continuity, not just software.</h2>
+              <p>
+                ArkOne is being shaped for cabins, field kits, outages, road cases, and the quiet
+                hours after normal infrastructure stops being dependable.
+              </p>
+            </div>
+            <div className="visual-story-grid">
+              {mediaFeatures.map((feature) => (
+                <article className="visual-panel reveal" key={feature.eyebrow}>
+                  <div className="visual-image-frame">
+                    <FeatureMedia feature={feature} />
+                  </div>
+                  <div className="visual-panel-copy">
+                    <div className="community-route-label mono">{feature.eyebrow}</div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.body}</p>
+                    <p className="visual-caption mono">{feature.videoCaption}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -900,8 +963,9 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
               <div className="eyebrow access-eyebrow">Early access</div>
               <h2>Some paths are still rolling out.</h2>
               <p>
-                Request early access and we&apos;ll send your platform&apos;s link the moment it opens.
-                No noise — just the release you asked for. Bookmark{" "}
+                Every early user now goes through a short qualification form so we can learn who you are,
+                review your use case, and send the right install path for your device, including the
+                offline iOS TestFlight flow. Bookmark{" "}
                 <a href="https://ttybot.com">ttybot.com</a> to check back anytime.
               </p>
             </div>
@@ -929,12 +993,12 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
                   })}
                 </div>
                 <button className="btn primary" disabled={formState.status === "submitting"} type="submit">
-                  {formState.status === "submitting" ? "Requesting..." : "Request access →"}
+                  {formState.status === "submitting" ? "Opening..." : "Start application →"}
                 </button>
                 {formState.status === "error" ? <p className="form-error">{formState.message}</p> : null}
               </div>
               <div className="ok">
-                ✓ {formState.message || "REQUEST LOGGED — WATCH YOUR INBOX FOR THE RELEASE LINK."}
+                ✓ {formState.message || "APPLICATION FORM READY — COMPLETE IT TO QUALIFY FOR THE RELEASE LINK."}
               </div>
             </form>
           </div>

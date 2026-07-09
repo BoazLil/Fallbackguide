@@ -7,8 +7,9 @@ Local-first survival intelligence for off-grid use.
 This repo currently contains the first public landing page for ArkOne, the offline guidance concept for survival, preparedness, and continuity. It is a Next.js marketing site with:
 
 - a homepage focused on the offline survival product story
-- a pilot-access request form
-- a server route ready for Supabase-backed lead capture
+- a richer pilot application form at `/apply`
+- a private review backoffice at `/backoffice`
+- a server route ready for Supabase-backed applicant capture
 - a local JSON fallback for development only
 
 ## Environment
@@ -24,17 +25,48 @@ Key variables:
 - `ARKONE_SUPABASE_URL`
 - `ARKONE_SUPABASE_SERVICE_ROLE_KEY`
 - `ARKONE_SUPABASE_TABLE`
+- `ARKONE_BACKOFFICE_PASSWORD`
+- `ARKONE_BACKOFFICE_SESSION_SECRET`
+- `ARKONE_MAILERSEND_API_TOKEN`
+- `ARKONE_MAILERSEND_FROM_EMAIL`
+- `ARKONE_MAILERSEND_FROM_NAME`
+- `ARKONE_MAILERSEND_REPLY_TO_EMAIL`
+- `ARKONE_MAILERSEND_REPLY_TO_NAME`
 - `ARKONE_VERCEL_TOKEN`
 - `ARKONE_VERCEL_SCOPE`
 
 ## Supabase
 
-The production lead-capture route expects a Supabase table. A starter schema is in `docs/pilot-requests.sql`.
+The production applicant-intake route expects a Supabase table. A starter schema is in `docs/pilot-requests.sql`.
 
 Without Supabase configured:
 
-- local development stores requests in `state/access-requests.json`
+- local development stores applicants in `state/applicants.json`
 - production submissions are rejected so Vercel does not silently write to ephemeral disk
+
+### Setup checklist
+
+1. Create a Supabase project or choose the existing ArkOne one.
+2. Run `docs/pilot-requests.sql` in the Supabase SQL editor.
+3. Copy the project URL into `ARKONE_SUPABASE_URL`.
+4. Copy the service-role key into `ARKONE_SUPABASE_SERVICE_ROLE_KEY`.
+5. Set `ARKONE_BACKOFFICE_PASSWORD` and `ARKONE_BACKOFFICE_SESSION_SECRET`.
+6. Set the MailerSend env vars so the site can send the thank-you and update emails.
+7. Add the same env vars in Vercel for production.
+
+After that:
+
+- public applicants use `/apply`
+- internal review happens at `/backoffice/login`
+- the backoffice stores status, notes, and TestFlight/install links
+- intake sends an automated receipt email when MailerSend is configured
+- the backoffice can send invite and update emails
+
+## Video-ready hero sections
+
+The homepage visual-story panels are now video-capable. Right now they fall back to the current poster images because no motion assets are checked in yet.
+
+To turn them into live video sections, add your video assets under `public/generated/` and point the landing component entries at those files.
 
 ## Vercel
 
