@@ -170,6 +170,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [formState, setFormState] = useState<FormState>(initialFormState);
   const appRef = useRef<HTMLElement | null>(null);
+  const streamRef = useRef<HTMLDivElement | null>(null);
   const totalCommunityLinks =
     nationalHubs.length +
     communityCities.reduce((total, city) => {
@@ -358,6 +359,19 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
     return () => window.clearInterval(intervalId);
   }, [featuredCommunities.length]);
 
+  useEffect(() => {
+    const streamNode = streamRef.current;
+
+    if (!streamNode) {
+      return;
+    }
+
+    streamNode.scrollTo({
+      top: streamNode.scrollHeight,
+      behavior: typing ? "smooth" : "auto",
+    });
+  }, [chatMessages, typing]);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -516,7 +530,7 @@ export function LandingExperience({ androidUrl, iosUrl, webUrl }: LandingExperie
 
                     <div className="app-chat">
                       <div className="chat-title">Survival Q&amp;A</div>
-                      <div className="stream">
+                      <div className="stream" ref={streamRef}>
                         {chatMessages.map((message, index) => (
                           <div className={`msg show ${message.kind}`} key={`${message.kind}-${index}-${message.text}`}>
                             <span className="av">{message.kind === "q" ? "Q" : "A"}</span>
