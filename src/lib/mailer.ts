@@ -12,7 +12,7 @@ const mailerToken =
   process.env.MAILERSEND_API_TOKEN ||
   "";
 const mailerFromEmail = process.env.ARKONE_MAILERSEND_FROM_EMAIL || "";
-const mailerFromName = process.env.ARKONE_MAILERSEND_FROM_NAME || "ArkOne";
+const mailerFromName = process.env.ARKONE_MAILERSEND_FROM_NAME || "FallbackGuide";
 const mailerReplyToEmail = process.env.ARKONE_MAILERSEND_REPLY_TO_EMAIL || "";
 const mailerReplyToName = process.env.ARKONE_MAILERSEND_REPLY_TO_NAME || mailerFromName;
 
@@ -86,17 +86,17 @@ export async function sendApplicantReceiptEmail({
   return sendMail({
     toEmail: email,
     toName: fullName,
-    subject: "We got your ArkOne application",
+    subject: "We got your FallbackGuide application",
     text:
       `Hi ${fullName},\n\n` +
-      `Thanks for applying to test ArkOne / TTYBOT offline. We received your info and we’re reviewing your request for ${platformLine}.\n\n` +
+      `Thanks for applying to test FallbackGuide. We received your info and we’re reviewing your request for ${platformLine}.\n\n` +
       `We’ll follow up once we’ve reviewed the application and know the right path for your device.\n\n` +
-      `- ArkOne`,
+      `- FallbackGuide`,
     html:
       `<p>Hi ${safeName},</p>` +
-      `<p>Thanks for applying to test <strong>ArkOne / TTYBOT</strong> offline. We received your info and we’re reviewing your request for <strong>${escapeHtml(platformLine)}</strong>.</p>` +
+      `<p>Thanks for applying to test <strong>FallbackGuide</strong>. We received your info and we’re reviewing your request for <strong>${escapeHtml(platformLine)}</strong>.</p>` +
       `<p>We’ll follow up once we’ve reviewed the application and know the right path for your device.</p>` +
-      `<p>- ArkOne</p>`,
+      `<p>- FallbackGuide</p>`,
   });
 }
 
@@ -115,19 +115,19 @@ export async function sendApplicantInviteEmail({
   return sendMail({
     toEmail: email,
     toName: fullName,
-    subject: "Your ArkOne test invite is ready",
+    subject: "Your FallbackGuide test invite is ready",
     text:
       `Hi ${fullName},\n\n` +
-      `Your ArkOne / TTYBOT test invite is ready.\n\n` +
+      `Your FallbackGuide test invite is ready.\n\n` +
       `Open this link to continue:\n${inviteLink}\n\n` +
       `If you hit any issues, reply to this email and we’ll help.\n\n` +
-      `- ArkOne`,
+      `- FallbackGuide`,
     html:
       `<p>Hi ${safeName},</p>` +
-      `<p>Your <strong>ArkOne / TTYBOT</strong> test invite is ready.</p>` +
+      `<p>Your <strong>FallbackGuide</strong> test invite is ready.</p>` +
       `<p><a href="${safeInviteLink}">Open your invite link</a></p>` +
       `<p>If you hit any issues, reply to this email and we’ll help.</p>` +
-      `<p>- ArkOne</p>`,
+      `<p>- FallbackGuide</p>`,
   });
 }
 
@@ -149,8 +149,8 @@ export async function sendApplicantUpdateEmail({
     toEmail: email,
     toName: fullName,
     subject,
-    text: `Hi ${fullName},\n\n${body}\n\n- ArkOne`,
-    html: `<p>Hi ${safeName},</p><p>${safeBody}</p><p>- ArkOne</p>`,
+    text: `Hi ${fullName},\n\n${body}\n\n- FallbackGuide`,
+    html: `<p>Hi ${safeName},</p><p>${safeBody}</p><p>- FallbackGuide</p>`,
   });
 }
 
@@ -166,17 +166,17 @@ export async function sendBackofficeOtpEmail({
   return sendMail({
     toEmail: email,
     toName: email,
-    subject: "Your ArkOne backoffice login code",
+    subject: "Your FallbackGuide backoffice login code",
     text:
-      `Your ArkOne backoffice one-time code is: ${code}\n\n` +
+      `Your FallbackGuide backoffice one-time code is: ${code}\n\n` +
       `It expires in 10 minutes.\n\n` +
       `If you did not request this code, you can ignore this email.\n\n` +
-      `- ArkOne`,
+      `- FallbackGuide`,
     html:
-      `<p>Your ArkOne backoffice one-time code is:</p>` +
+      `<p>Your FallbackGuide backoffice one-time code is:</p>` +
       `<p style="font-size:28px;font-weight:700;letter-spacing:0.12em;">${escapeHtml(code)}</p>` +
       `<p>It expires in 10 minutes.</p>` +
       `<p>If you did not request this code for <strong>${safeEmail}</strong>, you can ignore this email.</p>` +
-      `<p>- ArkOne</p>`,
+      `<p>- FallbackGuide</p>`,
   });
 }

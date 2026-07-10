@@ -3,17 +3,17 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | ArkOne",
+  title: "Privacy Policy | FallbackGuide",
   description:
-    "Privacy Policy for the ArkOne / TTYBOT website, including access request handling, hosting, and external service disclosures.",
+    "Privacy Policy for the FallbackGuide website, including access request handling, hosting, and external service disclosures.",
 };
 
 const sections = [
   {
     title: "What this policy covers",
     body: [
-      "This Privacy Policy explains how the ArkOne / TTYBOT website handles information when you visit the site, request access, or use links to related platforms and services.",
-      "The site is designed as a public product and access page for ArkOne. It is not a full user-account platform today, so the main information flow is limited to website usage data and access request submissions.",
+      "This Privacy Policy explains how the FallbackGuide website handles information when you visit the site, request access, or use links to related platforms and services.",
+      "The site is designed as a public product and access page for FallbackGuide. It is not a full user-account platform today, so the main information flow is limited to website usage data and access request submissions.",
     ],
   },
   {
@@ -26,7 +26,7 @@ const sections = [
   {
     title: "How we use information",
     body: [
-      "We use submitted contact and application information to review pilot applicants, organize platform interest, decide who to invite, send TestFlight or other install links, respond when a release path opens, and operate or improve the ArkOne launch flow.",
+      "We use submitted contact and application information to review pilot applicants, organize platform interest, decide who to invite, send TestFlight or other install links, respond when a release path opens, and operate or improve the FallbackGuide launch flow.",
       "Technical information is used to host, secure, monitor, troubleshoot, and improve the site, and to prevent abuse or misuse of the access request system.",
     ],
   },
@@ -41,7 +41,7 @@ const sections = [
     title: "Sharing and external services",
     body: [
       "We do not describe the site as selling personal information. Information may be disclosed to service providers that help host, secure, or operate the site, but only as needed for those services.",
-      "The site also links to third-party destinations such as Reddit, Facebook, Meetup, app stores, and other external websites. Those services operate under their own terms and privacy practices, and ArkOne is not responsible for them.",
+      "The site also links to third-party destinations such as Reddit, Facebook, Meetup, app stores, and other external websites. Those services operate under their own terms and privacy practices, and FallbackGuide is not responsible for them.",
     ],
   },
   {
@@ -55,7 +55,7 @@ const sections = [
     title: "Your choices",
     body: [
       "You can choose not to submit your application details or platform interest information, but that means we may not be able to review you or send a release or download link later.",
-      "If you want a submitted access request reviewed, corrected, or deleted, use the contact path made available through the ArkOne / TTYBOT service or reply through the release communication channel you used with us.",
+      "If you want a submitted access request reviewed, corrected, or deleted, use the contact path made available through the FallbackGuide service or reply through the release communication channel you used with us.",
     ],
   },
   {
@@ -82,7 +82,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <LegalPage
-      intro="This page explains what information the ArkOne / TTYBOT website collects, how it is used, and what happens when you submit an access request."
+      intro="This page explains what information the FallbackGuide website collects, how it is used, and what happens when you submit an access request."
       sections={[...sections]}
       title="Privacy Policy"
       updatedLabel="Effective date: July 7, 2026"

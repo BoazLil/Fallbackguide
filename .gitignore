@@ -16,3 +16,4 @@ state/*
 .vercel/
 node_modules/
 .next/
+.vercel

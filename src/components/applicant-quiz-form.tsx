@@ -147,7 +147,7 @@ export function ApplicantQuizForm({ initialEmail = "", initialPlatforms = [] }: 
       </label>
 
       <label>
-        What do you want ArkOne / TTYBOT for?
+        What do you want FallbackGuide for?
         <textarea
           name="primaryUseCase"
           placeholder="Off-grid property, family preparedness, field operations, mutual aid, emergency response, remote travel..."

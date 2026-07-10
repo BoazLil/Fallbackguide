@@ -40,10 +40,9 @@ export default async function BackofficePage({ searchParams }: BackofficePagePro
         <section className="backoffice-top">
           <div>
             <div className="eyebrow">Internal review</div>
-            <h1>ArkOne applicant backoffice</h1>
+            <h1>FallbackGuide applicant backoffice</h1>
             <p>
-              Review pilot applicants, capture notes, and store the TestFlight or install link you send
-              to each person.
+              Review early applicants, capture notes, and store the install path you send to each person.
             </p>
             <p className="mono backoffice-meta">
               Storage: {hasSupabaseAccess() ? "Supabase live" : "Local development fallback"}
@@ -187,12 +186,12 @@ export default async function BackofficePage({ searchParams }: BackofficePagePro
                 <input name="fullName" type="hidden" value={applicant.fullName} />
                 <label>
                   Update email subject
-                  <input defaultValue={`ArkOne update for ${applicant.fullName}`} name="subject" type="text" />
+                  <input defaultValue={`FallbackGuide update for ${applicant.fullName}`} name="subject" type="text" />
                 </label>
                 <label>
                   Update email body
                   <textarea
-                    defaultValue={`We’re reviewing your ArkOne application and will share more soon.`}
+                    defaultValue={`We’re reviewing your FallbackGuide application and will share more soon.`}
                     name="body"
                     rows={4}
                   />

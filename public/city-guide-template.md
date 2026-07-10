@@ -36,4 +36,4 @@ Short, factual notes specific to the area:
 New to a group? Read first, introduce yourself plainly, and when you move to meeting people: **meet in public, tell someone where you'll be, let trust build slowly.** Skills-sharing is the goal; walk away from anything that trades mostly in fear, sales, or hostility.
 
 ---
-*Part of the TTYBOT field directory. Found a dead link or a better group? [Tell us]([CONTACT URL]).*
+*Part of the FallbackGuide field directory. Found a dead link or a better group? [Tell us]([CONTACT URL]).*

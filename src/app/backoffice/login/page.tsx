@@ -47,9 +47,8 @@ export default async function BackofficeLoginPage({ searchParams }: BackofficeLo
           <p>Use your approved email to request a one-time login code.</p>
           {!configured ? (
             <p className="quiz-message error">
-              Backoffice auth is not configured yet. Set `ARKONE_SUPABASE_URL`,
-              `ARKONE_SUPABASE_SERVICE_ROLE_KEY`, `ARKONE_BACKOFFICE_SESSION_SECRET`, and
-              MailerSend first.
+              Backoffice auth is not configured yet. Set the Supabase URL, service-role key,
+              session secret, and MailerSend first.
             </p>
           ) : null}
           {sent ? (

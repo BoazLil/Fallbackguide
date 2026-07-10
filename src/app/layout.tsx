@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Saira_Condensed } from "next/font/google";
+import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const bodyFont = IBM_Plex_Sans({
+const bodyFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-body",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const displayFont = Saira_Condensed({
+const displayFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
 });
 
 const monoFont = IBM_Plex_Mono({
@@ -21,9 +21,9 @@ const monoFont = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ArkOne — Off-grid AI guidance for when the signal drops",
+  title: "FallbackGuide — Offline Survival AI",
   description:
-    "ArkOne is a resilience-first AI assistant for outages, field operations, and off-grid life. TTYBOT keeps practical guidance available across iPhone, Android, and desktop web.",
+    "FallbackGuide keeps practical survival guidance, maps, and offline answers available on your own device when the signal drops.",
 };
 
 export default function RootLayout({

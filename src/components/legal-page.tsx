@@ -15,10 +15,10 @@ export function LegalPage({ title, intro, updatedLabel, sections }: LegalPagePro
     <main className="legal-page">
       <div className="wrap legal-wrap">
         <a className="legal-back mono" href="/">
-          ← Back to ttybot.com
+          ← Back to fallbackguide.com
         </a>
         <div className="legal-hero">
-          <div className="eyebrow">ArkOne legal</div>
+          <div className="eyebrow">FallbackGuide legal</div>
           <h1>{title}</h1>
           <p className="legal-intro">{intro}</p>
           <div className="legal-updated mono">{updatedLabel}</div>
