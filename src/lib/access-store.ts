@@ -39,9 +39,9 @@ export type ApplicantReviewUpdate = {
 
 const stateDir = path.join(process.cwd(), "state");
 const storagePath = path.join(stateDir, "applicants.json");
-const supabaseUrl = process.env.ARKONE_SUPABASE_URL;
-const supabaseServiceRoleKey = process.env.ARKONE_SUPABASE_SERVICE_ROLE_KEY;
-const supabaseTable = process.env.ARKONE_SUPABASE_TABLE || "pilot_requests";
+const supabaseUrl = process.env.FALLBACKGUIDE_SUPABASE_URL;
+const supabaseServiceRoleKey = process.env.FALLBACKGUIDE_SUPABASE_SERVICE_ROLE_KEY;
+const supabaseTable = process.env.FALLBACKGUIDE_SUPABASE_TABLE || "pilot_requests";
 
 function isConfiguredForSupabase() {
   return Boolean(supabaseUrl && supabaseServiceRoleKey);

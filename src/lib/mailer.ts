@@ -7,14 +7,15 @@ type MailPayload = {
 };
 
 const mailerToken =
-  process.env.ARKONE_MAILERSEND_API_TOKEN ||
-  process.env.ARKONE_MAILERSEND_API_KEY ||
+  process.env.FALLBACKGUIDE_MAILERSEND_API_TOKEN ||
+  process.env.FALLBACKGUIDE_MAILERSEND_API_KEY ||
   process.env.MAILERSEND_API_TOKEN ||
   "";
-const mailerFromEmail = process.env.ARKONE_MAILERSEND_FROM_EMAIL || "";
-const mailerFromName = process.env.ARKONE_MAILERSEND_FROM_NAME || "FallbackGuide";
-const mailerReplyToEmail = process.env.ARKONE_MAILERSEND_REPLY_TO_EMAIL || "";
-const mailerReplyToName = process.env.ARKONE_MAILERSEND_REPLY_TO_NAME || mailerFromName;
+const mailerFromEmail = process.env.FALLBACKGUIDE_MAILERSEND_FROM_EMAIL || "";
+const mailerFromName = process.env.FALLBACKGUIDE_MAILERSEND_FROM_NAME || "FallbackGuide";
+const mailerReplyToEmail = process.env.FALLBACKGUIDE_MAILERSEND_REPLY_TO_EMAIL || "";
+const mailerReplyToName =
+  process.env.FALLBACKGUIDE_MAILERSEND_REPLY_TO_NAME || mailerFromName;
 
 function escapeHtml(value: string) {
   return value

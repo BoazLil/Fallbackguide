@@ -1,10 +1,10 @@
-# ArkOne
+# FallbackGuide
 
 Local-first survival intelligence for off-grid use.
 
 ## Current Site
 
-This repo currently contains the first public landing page for ArkOne, the offline guidance concept for survival, preparedness, and continuity. It is a Next.js marketing site with:
+This repo contains the public landing page and intake flow for FallbackGuide, the offline guidance product for survival, preparedness, and continuity. It is a Next.js marketing site with:
 
 - a homepage focused on the offline survival product story
 - a richer pilot application form at `/apply`
@@ -18,23 +18,23 @@ Copy `.env.example` to `.env.local` and fill in the values you actually want to 
 
 Key variables:
 
-- `ARKONE_SITE_URL`
-- `NEXT_PUBLIC_ARKONE_IOS_URL`
-- `NEXT_PUBLIC_ARKONE_ANDROID_URL`
-- `NEXT_PUBLIC_ARKONE_WEB_URL`
-- `ARKONE_SUPABASE_URL`
-- `ARKONE_SUPABASE_SERVICE_ROLE_KEY`
-- `ARKONE_SUPABASE_TABLE`
-- `ARKONE_BACKOFFICE_ACCESS_TABLE`
-- `ARKONE_BACKOFFICE_OTP_TABLE`
-- `ARKONE_BACKOFFICE_SESSION_SECRET`
-- `ARKONE_MAILERSEND_API_TOKEN`
-- `ARKONE_MAILERSEND_FROM_EMAIL`
-- `ARKONE_MAILERSEND_FROM_NAME`
-- `ARKONE_MAILERSEND_REPLY_TO_EMAIL`
-- `ARKONE_MAILERSEND_REPLY_TO_NAME`
-- `ARKONE_VERCEL_TOKEN`
-- `ARKONE_VERCEL_SCOPE`
+- `FALLBACKGUIDE_SITE_URL`
+- `NEXT_PUBLIC_FALLBACKGUIDE_IOS_URL`
+- `NEXT_PUBLIC_FALLBACKGUIDE_ANDROID_URL`
+- `NEXT_PUBLIC_FALLBACKGUIDE_WEB_URL`
+- `FALLBACKGUIDE_SUPABASE_URL`
+- `FALLBACKGUIDE_SUPABASE_SERVICE_ROLE_KEY`
+- `FALLBACKGUIDE_SUPABASE_TABLE`
+- `FALLBACKGUIDE_BACKOFFICE_ACCESS_TABLE`
+- `FALLBACKGUIDE_BACKOFFICE_OTP_TABLE`
+- `FALLBACKGUIDE_BACKOFFICE_SESSION_SECRET`
+- `FALLBACKGUIDE_MAILERSEND_API_TOKEN`
+- `FALLBACKGUIDE_MAILERSEND_FROM_EMAIL`
+- `FALLBACKGUIDE_MAILERSEND_FROM_NAME`
+- `FALLBACKGUIDE_MAILERSEND_REPLY_TO_EMAIL`
+- `FALLBACKGUIDE_MAILERSEND_REPLY_TO_NAME`
+- `FALLBACKGUIDE_VERCEL_TOKEN`
+- `FALLBACKGUIDE_VERCEL_SCOPE`
 
 ## Supabase
 
@@ -47,12 +47,12 @@ Without Supabase configured:
 
 ### Setup checklist
 
-1. Create a Supabase project or choose the existing ArkOne one.
+1. Create a Supabase project for FallbackGuide.
 2. Run `docs/pilot-requests.sql` in the Supabase SQL editor.
-3. Copy the project URL into `ARKONE_SUPABASE_URL`.
-4. Copy the service-role key into `ARKONE_SUPABASE_SERVICE_ROLE_KEY`.
+3. Copy the project URL into `FALLBACKGUIDE_SUPABASE_URL`.
+4. Copy the service-role key into `FALLBACKGUIDE_SUPABASE_SERVICE_ROLE_KEY`.
 5. Run the `backoffice_access_list` and `backoffice_login_otps` setup in `docs/pilot-requests.sql`.
-6. Set `ARKONE_BACKOFFICE_SESSION_SECRET`.
+6. Set `FALLBACKGUIDE_BACKOFFICE_SESSION_SECRET`.
 7. Set the MailerSend env vars so the site can send applicant emails and backoffice OTP codes.
 8. Add the same env vars in Vercel for production.
 
@@ -80,8 +80,8 @@ Use `scripts/vercel-safe.sh` instead of bare `vercel` commands. It follows the l
 Example:
 
 ```bash
-export ARKONE_VERCEL_TOKEN="..."
-export ARKONE_VERCEL_SCOPE="your-scope-slug"
+export FALLBACKGUIDE_VERCEL_TOKEN="..."
+export FALLBACKGUIDE_VERCEL_SCOPE="your-scope-slug"
 ./scripts/vercel-safe.sh whoami
 ./scripts/vercel-safe.sh link
 ./scripts/vercel-safe.sh deploy

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-TOKEN="${ARKONE_VERCEL_TOKEN:-}"
-SCOPE="${ARKONE_VERCEL_SCOPE:-}"
+TOKEN="${FALLBACKGUIDE_VERCEL_TOKEN:-}"
+SCOPE="${FALLBACKGUIDE_VERCEL_SCOPE:-}"
 CLI="${VERCEL_CLI_BIN:-$HOME/.npm-global/bin/vercel}"
 
 if [[ -z "$TOKEN" ]]; then
-  echo "Missing ARKONE_VERCEL_TOKEN" >&2
+  echo "Missing FALLBACKGUIDE_VERCEL_TOKEN" >&2
   exit 1
 fi
 

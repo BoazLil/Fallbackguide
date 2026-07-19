@@ -24,6 +24,15 @@ export const metadata: Metadata = {
   title: "FallbackGuide — Offline Survival AI",
   description:
     "FallbackGuide keeps practical survival guidance, maps, and offline answers available on your own device when the signal drops.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/assets/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/assets/favicon-16.png", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/assets/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({

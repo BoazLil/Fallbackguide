@@ -4,23 +4,25 @@ import { redirect } from "next/navigation";
 
 import { isMailerConfigured, sendBackofficeOtpEmail } from "@/lib/mailer";
 
-const backofficeCookieName = "arkone_backoffice_session";
-const backofficeAccessTable = process.env.ARKONE_BACKOFFICE_ACCESS_TABLE || "backoffice_access_list";
-const backofficeOtpTable = process.env.ARKONE_BACKOFFICE_OTP_TABLE || "backoffice_login_otps";
+const backofficeCookieName = "fallbackguide_backoffice_session";
+const backofficeAccessTable =
+  process.env.FALLBACKGUIDE_BACKOFFICE_ACCESS_TABLE || "backoffice_access_list";
+const backofficeOtpTable =
+  process.env.FALLBACKGUIDE_BACKOFFICE_OTP_TABLE || "backoffice_login_otps";
 const OTP_EXPIRY_MS = 10 * 60 * 1000;
 const OTP_SEND_COOLDOWN_MS = 60 * 1000;
 const MAX_OTP_ATTEMPTS = 5;
 
 function getSupabaseUrl() {
-  return process.env.ARKONE_SUPABASE_URL || "";
+  return process.env.FALLBACKGUIDE_SUPABASE_URL || "";
 }
 
 function getSupabaseServiceRoleKey() {
-  return process.env.ARKONE_SUPABASE_SERVICE_ROLE_KEY || "";
+  return process.env.FALLBACKGUIDE_SUPABASE_SERVICE_ROLE_KEY || "";
 }
 
 function getSessionSecret() {
-  return process.env.ARKONE_BACKOFFICE_SESSION_SECRET || "";
+  return process.env.FALLBACKGUIDE_BACKOFFICE_SESSION_SECRET || "";
 }
 
 function normalizeEmail(email: string) {
