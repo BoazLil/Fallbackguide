@@ -7,8 +7,9 @@ export function generateStaticParams() {
   return communityCities.map((city) => ({ slug: city.slug }));
 }
 
-export default function CommunityCityPage({ params }: { params: { slug: string } }) {
-  const city = getCommunityCity(params.slug);
+export default async function CommunityCityPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const city = getCommunityCity(slug);
 
   if (!city) {
     notFound();

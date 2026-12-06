@@ -5,15 +5,16 @@ import { loginAction, requestOtpAction } from "../actions";
 export const dynamic = "force-dynamic";
 
 type BackofficeLoginPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     email?: string;
     error?: string;
     mail_error?: string;
     sent?: string;
-  };
+  }>;
 };
 
-export default async function BackofficeLoginPage({ searchParams }: BackofficeLoginPageProps) {
+export default async function BackofficeLoginPage({ searchParams: pendingSearchParams }: BackofficeLoginPageProps) {
+  const searchParams = await pendingSearchParams;
   const configured = isBackofficeConfigured();
   const authenticated = await isBackofficeAuthenticated();
   const email = String(searchParams?.email || "").trim().toLowerCase();

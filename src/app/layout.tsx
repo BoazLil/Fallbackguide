@@ -1,18 +1,13 @@
+import Script from "next/script";
+import "./local-fonts.css";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
+import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700", "800"],
-});
+const bodyFont = {variable: "font-body"};
 
-const displayFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["600", "700", "800"],
-});
+const displayFont = {variable: "font-display"};
 
 const monoFont = IBM_Plex_Mono({
   subsets: ["latin"],
@@ -44,6 +39,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable}`}>
         {children}
+        <Script src="/site-analytics.js" strategy="afterInteractive" />
+        <Analytics />
       </body>
     </html>
   );

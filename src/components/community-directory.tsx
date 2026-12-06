@@ -342,7 +342,10 @@ export function CommunityDirectory() {
               TEMPLATE: <a href="/city-guide-template.md">/city-guide-template.md</a>
             </p>
             <p className="mono">
-              LEGAL: <a href="/privacy">/privacy</a> · <a href="/terms">/terms</a>
+              LEGAL: <a href="/privacy">/privacy</a> · <a href="/terms">/terms</a> ·{" "}
+              <a href="https://x.com/fallbackguide" rel="noreferrer" target="_blank">
+                @fallbackguide
+              </a>
             </p>
           </div>
           <div className="fd-maint">

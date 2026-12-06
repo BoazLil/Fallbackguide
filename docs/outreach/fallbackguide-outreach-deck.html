@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FallbackGuide Outreach Deck</title>
+    <style>
+      @page {
+        size: 16in 9in;
+        margin: 0;
+      }
+
+      :root {
+        --cream: #fff8f1;
+        --cream-page: #fffdf9;
+        --ink: #17233a;
+        --ink-soft: #33415c;
+        --muted: #56637b;
+        --orange: #ff4d1f;
+        --orange-dark: #c92f15;
+        --line: #f0d7bc;
+        --tint: #fff1df;
+        --panel: rgba(255, 251, 246, 0.9);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top left, rgba(255, 132, 84, 0.08), transparent 30%),
+          linear-gradient(180deg, var(--cream-page) 0%, #fff7ee 100%);
+        color: var(--ink);
+        font-family: Avenir Next, Avenir, Helvetica, Arial, sans-serif;
+      }
+
+      .slide {
+        height: 9in;
+        page-break-after: always;
+        padding: 0.36in;
+        position: relative;
+        width: 16in;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+      }
+
+      .shell {
+        background: linear-gradient(180deg, #fffdf9 0%, #fff7ee 58%, #fff3e6 100%);
+        border: 1px solid rgba(240, 215, 188, 0.72);
+        border-radius: 0.36in;
+        box-shadow: 0 45px 100px -58px rgba(23, 35, 58, 0.45);
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .shell::before {
+        content: "";
+        inset: 0;
+        pointer-events: none;
+        position: absolute;
+        background:
+          radial-gradient(circle at 90% 0%, rgba(255, 132, 84, 0.14), transparent 24%),
+          radial-gradient(circle at 0% 100%, rgba(255, 132, 84, 0.07), transparent 30%);
+      }
+
+      .nav {
+        align-items: center;
+        background: rgba(255, 251, 246, 0.82);
+        border-bottom: 1px solid rgba(240, 215, 188, 0.82);
+        display: flex;
+        gap: 0.22in;
+        height: 0.84in;
+        left: 0;
+        padding: 0 0.46in;
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 2;
+      }
+
+      .brand {
+        align-items: center;
+        display: flex;
+        gap: 0.14in;
+      }
+
+      .mark {
+        align-items: center;
+        background: #fff8ef;
+        border: 2px solid rgba(255, 77, 31, 0.18);
+        border-radius: 0.12in;
+        box-shadow: 0 18px 34px -28px rgba(255, 77, 31, 0.45);
+        color: var(--orange);
+        display: flex;
+        font-size: 0.22in;
+        font-weight: 800;
+        height: 0.42in;
+        justify-content: center;
+        width: 0.42in;
+      }
+
+      .brand-name {
+        display: block;
+        font-size: 0.23in;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-tag {
+        color: var(--orange);
+        display: block;
+        font-size: 0.12in;
+        font-weight: 700;
+      }
+
+      .nav-right {
+        color: var(--ink-soft);
+        display: flex;
+        font-size: 0.13in;
+        font-weight: 700;
+        gap: 0.22in;
+        margin-left: auto;
+      }
+
+      .content {
+        height: 100%;
+        padding: 1.16in 0.5in 0.48in;
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        align-items: center;
+        background: rgba(255, 251, 246, 0.9);
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-radius: 999px;
+        color: var(--orange-dark);
+        display: inline-flex;
+        font-size: 0.14in;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        padding: 0.08in 0.14in;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: Avenir Next, Avenir, Helvetica, Arial, sans-serif;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 0.96in;
+        font-weight: 800;
+        line-height: 0.94;
+      }
+
+      h2 {
+        font-size: 0.62in;
+        font-weight: 800;
+        line-height: 0.98;
+      }
+
+      h3 {
+        font-size: 0.26in;
+        font-weight: 800;
+        line-height: 1.05;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 0.21in;
+        line-height: 1.48;
+        margin: 0;
+      }
+
+      .hero-layout {
+        display: grid;
+        gap: 0.34in;
+        grid-template-columns: 0.9fr 1.1fr;
+        height: 100%;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.18in;
+        justify-content: center;
+        padding: 0 0.12in;
+      }
+
+      .hero-copy p {
+        max-width: 5.3in;
+      }
+
+      .hero-copy .accent {
+        color: var(--orange-dark);
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 0.14in;
+        margin-top: 0.08in;
+      }
+
+      .pill {
+        background: rgba(255, 250, 243, 0.92);
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-radius: 0.18in;
+        box-shadow: 0 16px 28px -28px rgba(23, 35, 58, 0.28);
+        color: var(--ink);
+        font-size: 0.15in;
+        font-weight: 700;
+        padding: 0.12in 0.16in;
+      }
+
+      .hero-media {
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-radius: 0.26in;
+        box-shadow: 0 26px 52px -40px rgba(23, 35, 58, 0.32);
+        min-height: 6.72in;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero-media img {
+        display: block;
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .hero-media::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 1.6in;
+        background: linear-gradient(180deg, transparent, rgba(23, 35, 58, 0.18));
+      }
+
+      .hero-note {
+        bottom: 0.24in;
+        left: 0.24in;
+        position: absolute;
+        z-index: 2;
+      }
+
+      .hero-note .pill {
+        background: rgba(255, 251, 246, 0.96);
+      }
+
+      .image-band {
+        display: grid;
+        gap: 0.26in;
+        grid-template-columns: 1.1fr 0.9fr;
+        height: 100%;
+      }
+
+      .photo {
+        border-radius: 0.26in;
+        min-height: 6.72in;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .photo img {
+        display: block;
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .photo::after {
+        content: "";
+        inset: 0;
+        position: absolute;
+        background: linear-gradient(180deg, rgba(23, 35, 58, 0.04), rgba(23, 35, 58, 0.28));
+      }
+
+      .overlay-card {
+        align-self: end;
+        background: rgba(255, 251, 246, 0.95);
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-radius: 0.2in;
+        box-shadow: 0 24px 42px -36px rgba(23, 35, 58, 0.28);
+        margin: 0 0.24in 0.24in;
+        padding: 0.22in;
+        position: relative;
+        z-index: 2;
+      }
+
+      .side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.18in;
+        justify-content: center;
+        padding-right: 0.08in;
+      }
+
+      .metric-grid,
+      .feature-grid,
+      .audience-grid,
+      .asset-grid {
+        display: grid;
+        gap: 0.16in;
+      }
+
+      .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 0.1in;
+      }
+
+      .feature-grid,
+      .audience-grid,
+      .asset-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-radius: 0.18in;
+        box-shadow: 0 16px 28px -28px rgba(23, 35, 58, 0.28);
+        padding: 0.2in;
+      }
+
+      .card .kicker {
+        color: var(--orange-dark);
+        display: block;
+        font-size: 0.13in;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.08in;
+        text-transform: uppercase;
+      }
+
+      .card p {
+        font-size: 0.17in;
+      }
+
+      .metric {
+        background: linear-gradient(180deg, rgba(255, 250, 243, 0.95), rgba(255, 244, 232, 0.95));
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-radius: 0.18in;
+        padding: 0.22in;
+      }
+
+      .metric strong {
+        color: var(--ink);
+        display: block;
+        font-size: 0.42in;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 0.95;
+      }
+
+      .metric span {
+        color: var(--ink-soft);
+        display: block;
+        font-size: 0.17in;
+        font-weight: 700;
+        margin-top: 0.08in;
+      }
+
+      .product-layout,
+      .audience-layout,
+      .timeline-layout,
+      .close-layout {
+        display: grid;
+        gap: 0.26in;
+        height: 100%;
+      }
+
+      .product-layout {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+
+      .audience-layout {
+        grid-template-columns: 0.94fr 1.06fr;
+      }
+
+      .timeline-layout {
+        grid-template-columns: 0.86fr 1.14fr;
+      }
+
+      .close-layout {
+        grid-template-columns: 1.08fr 0.92fr;
+      }
+
+      .product-layout .side-stack,
+      .audience-layout .side-stack,
+      .timeline-layout .side-stack,
+      .close-layout .side-stack {
+        gap: 0.14in;
+        justify-content: flex-start;
+      }
+
+      .product-layout h2,
+      .audience-layout h2,
+      .timeline-layout h2,
+      .close-layout h2 {
+        font-size: 0.5in;
+        line-height: 0.98;
+      }
+
+      .product-layout p,
+      .audience-layout p,
+      .timeline-layout p,
+      .close-layout p {
+        font-size: 0.165in;
+        line-height: 1.3;
+      }
+
+      .product-layout .card,
+      .audience-layout .card,
+      .close-layout .card {
+        padding: 0.16in;
+      }
+
+      .product-layout .card h3,
+      .audience-layout .card h3,
+      .close-layout .card h3 {
+        font-size: 0.2in;
+      }
+
+      .product-layout .card p,
+      .audience-layout .card p,
+      .close-layout .card p {
+        font-size: 0.135in;
+        line-height: 1.2;
+      }
+
+      .product-layout .feature-grid,
+      .audience-layout .audience-grid,
+      .close-layout .asset-grid {
+        gap: 0.12in;
+      }
+
+      .product-layout .card,
+      .audience-layout .card,
+      .close-layout .card,
+      .timeline-layout .step {
+        min-height: 1.02in;
+      }
+
+      .phone-frame {
+        align-self: center;
+        background: #1c2840;
+        border: 0.06in solid #182338;
+        border-radius: 0.5in;
+        box-shadow: 0 40px 70px -48px rgba(23, 35, 58, 0.4);
+        height: 6.18in;
+        justify-self: center;
+        overflow: hidden;
+        position: relative;
+        width: 3.28in;
+      }
+
+      .phone-frame::before {
+        background: #0f1829;
+        border-radius: 999px;
+        content: "";
+        height: 0.18in;
+        left: 50%;
+        position: absolute;
+        top: 0.16in;
+        transform: translateX(-50%);
+        width: 1.1in;
+        z-index: 3;
+      }
+
+      .phone-screen {
+        background: linear-gradient(180deg, #23324f 0%, #1b2740 100%);
+        height: 100%;
+        padding: 0.42in 0.18in 0.18in;
+      }
+
+      .status {
+        align-items: center;
+        color: rgba(255, 250, 243, 0.92);
+        display: flex;
+        font-size: 0.12in;
+        font-weight: 800;
+        justify-content: space-between;
+      }
+
+      .app-chip {
+        background: rgba(255, 251, 246, 0.12);
+        border: 1px solid rgba(255, 251, 246, 0.18);
+        border-radius: 999px;
+        color: #fff5eb;
+        display: inline-flex;
+        font-size: 0.11in;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        margin-top: 0.18in;
+        padding: 0.07in 0.1in;
+        text-transform: uppercase;
+      }
+
+      .scenario-card {
+        background: rgba(255, 248, 241, 0.08);
+        border: 1px solid rgba(255, 248, 241, 0.12);
+        border-radius: 0.18in;
+        color: #fff8f1;
+        margin-top: 0.18in;
+        padding: 0.14in;
+      }
+
+      .scenario-card strong {
+        display: block;
+        font-size: 0.18in;
+        letter-spacing: -0.02em;
+      }
+
+      .scenario-card span {
+        color: rgba(255, 241, 223, 0.84);
+        display: block;
+        font-size: 0.12in;
+        margin-top: 0.04in;
+      }
+
+      .chat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.12in;
+        margin-top: 0.18in;
+      }
+
+      .bubble {
+        border-radius: 0.18in;
+        font-size: 0.145in;
+        line-height: 1.26;
+        padding: 0.14in;
+      }
+
+      .bubble.user {
+        align-self: flex-start;
+        background: rgba(255, 248, 241, 0.12);
+        border: 1px solid rgba(255, 248, 241, 0.12);
+        color: #fff8f1;
+      }
+
+      .bubble.answer {
+        align-self: flex-end;
+        background: linear-gradient(135deg, #ff5a26 0%, #e33114 100%);
+        color: #fff;
+      }
+
+      .console {
+        align-items: center;
+        color: rgba(255, 248, 241, 0.84);
+        display: flex;
+        font-size: 0.11in;
+        font-weight: 700;
+        justify-content: space-between;
+        margin-top: 0.16in;
+      }
+
+      .timeline-rail {
+        display: grid;
+        gap: 0.16in;
+        margin-top: 0.16in;
+      }
+
+      .step {
+        align-items: center;
+        background: var(--panel);
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-radius: 0.18in;
+        box-shadow: 0 16px 28px -28px rgba(23, 35, 58, 0.28);
+        display: grid;
+        grid-template-columns: 1in 1fr;
+        gap: 0.14in;
+        min-height: 0.86in;
+        padding: 0.16in 0.2in;
+      }
+
+      .step strong {
+        color: var(--orange-dark);
+        display: block;
+        font-size: 0.18in;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .step span {
+        color: var(--ink-soft);
+        display: block;
+        font-size: 0.18in;
+        font-weight: 700;
+        line-height: 1.28;
+      }
+
+      .quote-card {
+        background: linear-gradient(180deg, #fffaf2 0%, #fff2e1 100%);
+        border: 1px solid rgba(240, 215, 188, 0.95);
+        border-left: 0.08in solid var(--orange);
+        border-radius: 0.22in;
+        box-shadow: 0 24px 42px -36px rgba(23, 35, 58, 0.28);
+        padding: 0.32in;
+      }
+
+      .quote-card p {
+        color: var(--ink);
+        font-size: 0.38in;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+
+      .audience-layout .quote-card {
+        padding: 0.24in;
+      }
+
+      .audience-layout .quote-card p {
+        font-size: 0.28in;
+        line-height: 1.08;
+      }
+
+      .timeline-layout .step {
+        grid-template-columns: 0.9in 1fr;
+        min-height: 0.7in;
+        padding: 0.12in 0.16in;
+      }
+
+      .timeline-layout .step strong {
+        font-size: 0.145in;
+      }
+
+      .timeline-layout .step span {
+        font-size: 0.14in;
+        line-height: 1.18;
+      }
+
+      .quote-card .small {
+        color: var(--orange-dark);
+        display: block;
+        font-size: 0.13in;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.12in;
+        text-transform: uppercase;
+      }
+
+      .footer {
+        bottom: 0.22in;
+        color: rgba(86, 99, 123, 0.78);
+        font-size: 0.14in;
+        left: 0.56in;
+        position: absolute;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slide">
+      <div class="shell">
+        <div class="nav">
+          <div class="brand">
+            <div class="mark">F</div>
+            <div>
+              <span class="brand-name">FallbackGuide</span>
+              <span class="brand-tag">Creator review deck</span>
+            </div>
+          </div>
+          <div class="nav-right">
+            <span>Key influencer pack</span>
+            <span>2026</span>
+          </div>
+        </div>
+        <div class="content hero-layout">
+          <div class="hero-copy">
+            <div class="eyebrow">For preparedness creators</div>
+            <h1>A private offline guide your <span class="accent">audience can trust.</span></h1>
+            <p>FallbackGuide keeps practical family-readiness guidance available on the phone when signal disappears, so your audience still has something useful in the moment that matters.</p>
+            <div class="cta-row">
+              <div class="pill">Private beta</div>
+              <div class="pill">Built for real scenarios</div>
+              <div class="pill">Private by design</div>
+              <div class="pill">Worth reviewing</div>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img alt="" src="../../public/generated/fallbackguide-alpine-support.jpg" />
+            <div class="hero-note">
+              <div class="pill">Built for outages, travel, storms, and off-grid moments</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">FallbackGuide influencer deck</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="shell">
+        <div class="nav">
+          <div class="brand">
+            <div class="mark">F</div>
+            <div>
+              <span class="brand-name">FallbackGuide</span>
+              <span class="brand-tag">Why now</span>
+            </div>
+          </div>
+        </div>
+        <div class="content image-band">
+          <div class="photo">
+            <img alt="" src="../../public/generated/fallbackguide-roadside-mutual-aid.jpg" />
+            <div class="overlay-card">
+              <h3>Your audience already understands the moment.</h3>
+              <p>Power is out, signal is weak, stress is high, and people still reach for the phone in their hand looking for the next right step.</p>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="eyebrow">Why it fits your channel</div>
+            <h2>FallbackGuide is built for the exact kind of calm, practical usefulness your audience values.</h2>
+            <div class="metric-grid">
+              <div class="metric">
+                <strong>Offline</strong>
+                <span>It still works when network access fails</span>
+              </div>
+              <div class="metric">
+                <strong>Private</strong>
+                <span>Questions stay on the device, not in the cloud</span>
+              </div>
+              <div class="metric">
+                <strong>Practical</strong>
+                <span>Focused on outages, travel, storms, and disruption</span>
+              </div>
+              <div class="metric">
+                <strong>Calm</strong>
+                <span>Family-readiness guidance without fear theater</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">Offline-first family readiness for real-world use</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="shell">
+        <div class="nav">
+          <div class="brand">
+            <div class="mark">F</div>
+            <div>
+              <span class="brand-name">FallbackGuide</span>
+              <span class="brand-tag">The product</span>
+            </div>
+          </div>
+        </div>
+        <div class="content product-layout">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="status"><span>9:41</span><span>OFFLINE</span></div>
+              <div class="app-chip">FallbackGuide</div>
+              <div class="scenario-card">
+                <strong>Apartment blackout</strong>
+                <span>City blackout, no cell service</span>
+              </div>
+              <div class="chat">
+                <div class="bubble user">Power just died and I have no bars. What first?</div>
+                <div class="bubble answer">Find one flashlight, one water point, and one room to shelter in before moving on.</div>
+              </div>
+              <div class="console">
+                <span>NO CONNECTION</span>
+                <span>GUIDANCE AVAILABLE</span>
+              </div>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="eyebrow">What you can test</div>
+            <h2>Three quick tests tell the whole story.</h2>
+            <div class="feature-grid">
+              <div class="card">
+                <span class="kicker">Scenario 1</span>
+                <h3>Blackout at home</h3>
+                <p>Does it guide the basics fast: water, light, meds, food, check-ins?</p>
+              </div>
+              <div class="card">
+                <span class="kicker">Scenario 2</span>
+                <h3>Travel with no signal</h3>
+                <p>Does it stay useful when a family is delayed, stranded, or off-grid?</p>
+              </div>
+              <div class="card">
+                <span class="kicker">Scenario 3</span>
+                <h3>Weather or field disruption</h3>
+                <p>Is the guidance specific, grounded, and calm under pressure?</p>
+              </div>
+              <div class="card">
+                <span class="kicker">The real question</span>
+                <h3>Would you trust it enough to recommend it?</h3>
+                <p>If not, that will show up quickly in these moments.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">A fast review should still reveal whether it is genuinely useful</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="shell">
+        <div class="nav">
+          <div class="brand">
+            <div class="mark">F</div>
+            <div>
+              <span class="brand-name">FallbackGuide</span>
+              <span class="brand-tag">Who to target</span>
+            </div>
+          </div>
+        </div>
+        <div class="content audience-layout">
+          <div class="side-stack">
+            <div class="eyebrow">Who this fits best</div>
+            <h2>Start with creators whose audience already values offline usefulness.</h2>
+            <div class="audience-grid">
+              <div class="card">
+                <span class="kicker">Offline tool reviewer</span>
+                <h3>TheUrbanPrepper</h3>
+                <p>Best first fit for the offline-tool angle.</p>
+              </div>
+              <div class="card">
+                <span class="kicker">Family-readiness voice</span>
+                <h3>The Provident Prepper</h3>
+                <p>Best fit for calm, family-first positioning.</p>
+              </div>
+              <div class="card">
+                <span class="kicker">App-context fit</span>
+                <h3>Prepper's Paradigm</h3>
+                <p>Easy fit because the app context is already familiar.</p>
+              </div>
+              <div class="card">
+                <span class="kicker">Credibility transfer</span>
+                <h3>The Prepared + Secure Dad</h3>
+                <p>Best for trust, safety framing, and broader credibility.</p>
+              </div>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="quote-card">
+              <span class="small">Send in this order</span>
+              <p>Preparedness reviewers first.<br />Family-readiness voices next.<br />Safety and trust voices after that.</p>
+            </div>
+            <div class="card">
+              <span class="kicker">Review lens</span>
+              <h3>Can they explain it in one sentence?</h3>
+              <p>If yes, the story is clear enough for their audience.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer">The best fit is audience trust, not just audience size</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="shell">
+        <div class="nav">
+          <div class="brand">
+            <div class="mark">F</div>
+            <div>
+              <span class="brand-name">FallbackGuide</span>
+              <span class="brand-tag">The ask</span>
+            </div>
+          </div>
+        </div>
+        <div class="content timeline-layout">
+          <div class="side-stack">
+            <div class="eyebrow">Why review it now</div>
+            <h2>Early access matters because the feedback can still change the product.</h2>
+            <p>Small beta. Real influence. Clear path from notes to fixes.</p>
+          </div>
+          <div class="timeline-rail">
+            <div class="step">
+              <strong>Early</strong>
+              <span>You see it before the public story is locked.</span>
+            </div>
+            <div class="step">
+              <strong>Focused</strong>
+              <span>This is a real evaluation, not a promo favor.</span>
+            </div>
+            <div class="step">
+              <strong>Practical</strong>
+              <span>You can test it fast through believable scenarios.</span>
+            </div>
+            <div class="step">
+              <strong>Actionable</strong>
+              <span>Your notes can directly shape the product and reviewer kit.</span>
+            </div>
+            <div class="step">
+              <strong>Optional</strong>
+              <span>If it proves useful, then it is worth sharing.</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer">Early access with room to influence the product</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="shell">
+        <div class="nav">
+          <div class="brand">
+            <div class="mark">F</div>
+            <div>
+              <span class="brand-name">FallbackGuide</span>
+              <span class="brand-tag">Next move</span>
+            </div>
+          </div>
+        </div>
+        <div class="content close-layout">
+          <div class="photo">
+            <img alt="" src="../../public/generated/fallbackguide-family-systems.jpg" />
+            <div class="overlay-card">
+              <h3>One clean packet. Fast first review.</h3>
+              <p>Make the first test easy, visual, and believable.</p>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="eyebrow">What comes with it</div>
+            <h2>Send one clean packet, not a long explanation.</h2>
+            <div class="asset-grid">
+              <div class="card">
+                <span class="kicker">Attach</span>
+                <h3>TestFlight + install note</h3>
+                <p>One link. One device note. No friction.</p>
+              </div>
+              <div class="card">
+                <span class="kicker">Attach</span>
+                <h3>Three review scenarios</h3>
+                <p>Blackout, no-signal travel, and weather disruption.</p>
+              </div>
+              <div class="card">
+                <span class="kicker">Attach</span>
+                <h3>Visual proof</h3>
+                <p>Three screenshots or one short demo clip.</p>
+              </div>
+              <div class="card">
+                <span class="kicker">Attach</span>
+                <h3>Feedback form + contact</h3>
+                <p>One place for notes and one direct reply path.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">FallbackGuide · offline-first family readiness worth testing early</div>
+      </div>
+    </section>
+  </body>
+</html>

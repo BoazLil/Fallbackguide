@@ -10,13 +10,14 @@ export const dynamic = "force-dynamic";
 const statusOptions = ["all", ...applicantStatuses] as const;
 
 type BackofficePageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     mail?: string;
     status?: string;
-  };
+  }>;
 };
 
-export default async function BackofficePage({ searchParams }: BackofficePageProps) {
+export default async function BackofficePage({ searchParams: pendingSearchParams }: BackofficePageProps) {
+  const searchParams = await pendingSearchParams;
   await requireBackofficeAuth();
 
   const selectedStatus = statusOptions.includes((searchParams?.status || "all") as (typeof statusOptions)[number])

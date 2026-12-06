@@ -216,6 +216,65 @@ export async function saveApplicant(input: ApplicantInput) {
   return nextEntry;
 }
 
+export async function saveApplicantEmailLead(email: string) {
+  const normalizedEmail = email.trim().toLowerCase();
+
+  if (isConfiguredForSupabase()) {
+    const rows = await supabaseRequest<Record<string, unknown>[]>(
+      `${supabaseTable}?on_conflict=email&select=*`,
+      {
+        method: "POST",
+        headers: {
+          Prefer: "resolution=merge-duplicates,return=representation",
+        },
+        body: JSON.stringify([
+          {
+            email: normalizedEmail,
+          },
+        ]),
+      },
+    );
+
+    return mapRowToApplicant(rows[0] || {});
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Applicant intake is not configured for production yet.");
+  }
+
+  const existing = await readLocalApplicants();
+  const existingEntry = existing.find((item) => item.email === normalizedEmail);
+
+  if (existingEntry) {
+    return existingEntry;
+  }
+
+  const nextId = existing[0]?.id ? Number(existing[0].id) + 1 : 1;
+  const now = new Date().toISOString();
+  const nextEntry: ApplicantRecord = {
+    about: "",
+    createdAt: now,
+    deviceDetails: "",
+    email: normalizedEmail,
+    fullName: "",
+    id: nextId,
+    inviteLink: "",
+    inviteSentAt: null,
+    location: "",
+    platforms: [],
+    preparednessLevel: "",
+    primaryUseCase: "",
+    reviewNotes: "",
+    socialProfileUrl: "",
+    status: "new",
+    updatedAt: now,
+  };
+
+  existing.unshift(nextEntry);
+  await writeLocalApplicants(existing);
+  return nextEntry;
+}
+
 export async function listApplicants(status?: ApplicantStatus) {
   if (isConfiguredForSupabase()) {
     const params = new URLSearchParams();

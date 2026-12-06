@@ -17,3 +17,10 @@ state/*
 node_modules/
 .next/
 .vercel
+
+.open-next/
+.wrangler/
+.env*.local
+.dev.vars*
+node_modules/
+.next/

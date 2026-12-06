@@ -425,24 +425,39 @@ export function FallbackGuideHome() {
 
   const litBars = Math.max(0, Math.round(signal / 20));
 
-  function submitToApply(email: string) {
+  async function submitToApply(email: string) {
+    const normalizedEmail = email.trim();
     const params = new URLSearchParams();
 
-    if (email.trim()) {
-      params.set("email", email.trim());
+    if (normalizedEmail) {
+      try {
+        await fetch("/api/access/email", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: normalizedEmail,
+          }),
+        });
+      } catch {
+        // Redirect even if the lightweight capture fails so the full intake remains reachable.
+      }
+
+      params.set("email", normalizedEmail);
     }
 
     window.location.href = params.toString() ? `${applyPath}?${params.toString()}` : applyPath;
   }
 
-  function handleHeroSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleHeroSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    submitToApply(heroEmail);
+    await submitToApply(heroEmail);
   }
 
-  function handleCtaSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleCtaSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    submitToApply(ctaEmail);
+    await submitToApply(ctaEmail);
   }
 
   function toggleHeroVideoPlayback() {
@@ -458,6 +473,58 @@ export function FallbackGuideHome() {
     }
 
     video.pause();
+  }
+
+  function renderSimulationPhone(className?: string) {
+    return (
+      <div className={`${styles.phoneWrap} ${className ?? ""}`}>
+        <div className={`${styles.phone} ${devicePlatform === "android" ? styles.phoneAndroid : styles.phoneIos}`}>
+          <div className={styles.phoneScreen}>
+            <div
+              className={`${styles.phoneStatus} ${
+                devicePlatform === "android" ? styles.phoneStatusAndroid : styles.phoneStatusIos
+              }`}
+            >
+              <span>{devicePlatform === "android" ? "17:29" : "9:41"}</span>
+              <span
+                className={`${styles.phoneSignals} ${
+                  devicePlatform === "android" ? styles.phoneSignalsAndroid : styles.phoneSignalsIos
+                }`}
+              >
+                <svg aria-hidden="true" viewBox="0 0 17 11" fill="currentColor">
+                  <rect y="7" width="3" height="4" rx="1" />
+                  <rect x="4.5" y="5" width="3" height="6" rx="1" />
+                  <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
+                  <rect x="13.5" width="3" height="11" rx="1" />
+                </svg>
+                <svg aria-hidden="true" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.3">
+                  <path d="M1 4.5C4.5 1.5 11.5 1.5 15 4.5M3.3 7C5.7 5 10.3 5 12.7 7M6 9.3c1.2-1 2.8-1 4 0" />
+                </svg>
+                <span className={styles.phoneBattery}>
+                  <span className={styles.phoneBatteryLevel} />
+                </span>
+                <span className={styles.phoneBatteryPct}>43</span>
+              </span>
+            </div>
+
+            <div className={styles.phonePreviewSurface}>
+              <SimulationPanel
+                className={styles.simHero}
+                composerText={composerText}
+                current={current}
+                isTypingComposer={isTypingComposer}
+                litBars={litBars}
+                networkState={networkState}
+                onSignalChange={setSignal}
+                showTypingBubble={showTypingBubble}
+                signal={signal}
+                sliderId="hero-network-quality"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -487,7 +554,7 @@ export function FallbackGuideHome() {
               Watch how it works
             </a>
             <Link className={styles.primaryButton} href={applyPath}>
-              Get early access
+              Apply now
             </Link>
           </div>
         </header>
@@ -503,9 +570,15 @@ export function FallbackGuideHome() {
               <span>doesn&apos;t.</span>
             </h1>
             <p className={styles.heroLead}>
-              A pocket field guide for outages, storms, off-grid living, and every moment the signal
-              is gone — powered by an AI model that runs entirely on your device.
+              When power, signal, or maps disappear, FallbackGuide keeps step-by-step survival help
+              on your phone. No cloud, no account, no connection required.
             </p>
+
+            <div className={styles.heroValueStrip} aria-label="What FallbackGuide helps with">
+              <span>Outages</span>
+              <span>Storm evacuations</span>
+              <span>Off-grid travel</span>
+            </div>
 
             <form className={styles.signup} onSubmit={handleHeroSubmit}>
               <div className={styles.signupRow}>
@@ -518,7 +591,7 @@ export function FallbackGuideHome() {
                   value={heroEmail}
                 />
                 <button className={styles.signupSubmit} type="submit">
-                  Get early access
+                  Apply now
                 </button>
               </div>
               <div className={styles.assurances}>
@@ -540,6 +613,14 @@ export function FallbackGuideHome() {
             <a className={styles.heroDemoLink} href="#demo">
               See the product flow
             </a>
+
+            <div className={styles.heroInlinePreview}>
+              <div className={styles.heroInlinePreviewHeader}>
+                <span className={styles.heroInlineLabel}>Offline simulator</span>
+                <span className={styles.heroInlineHint}>See how the app answers with zero bars.</span>
+              </div>
+              {renderSimulationPhone(styles.phoneDesktop)}
+            </div>
           </div>
 
           <div className={styles.heroMedia}>
@@ -605,63 +686,9 @@ export function FallbackGuideHome() {
               </div>
             </div>
 
-            <div
-              className={`${styles.phoneWrap} ${heroMediaView === "app" ? styles.mediaPanelActive : styles.mediaPanelInactive}`}
-            >
-              <div
-                className={`${styles.phone} ${devicePlatform === "android" ? styles.phoneAndroid : styles.phoneIos}`}
-              >
-                <div className={styles.phoneScreen}>
-                  <div
-                    className={`${styles.phoneStatus} ${
-                      devicePlatform === "android" ? styles.phoneStatusAndroid : styles.phoneStatusIos
-                    }`}
-                  >
-                    <span>{devicePlatform === "android" ? "17:29" : "9:41"}</span>
-                    <span
-                      className={`${styles.phoneSignals} ${
-                        devicePlatform === "android" ? styles.phoneSignalsAndroid : styles.phoneSignalsIos
-                      }`}
-                    >
-                      <svg aria-hidden="true" viewBox="0 0 17 11" fill="currentColor">
-                        <rect y="7" width="3" height="4" rx="1" />
-                        <rect x="4.5" y="5" width="3" height="6" rx="1" />
-                        <rect x="9" y="2.5" width="3" height="8.5" rx="1" />
-                        <rect x="13.5" width="3" height="11" rx="1" />
-                      </svg>
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 16 12"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.3"
-                      >
-                        <path d="M1 4.5C4.5 1.5 11.5 1.5 15 4.5M3.3 7C5.7 5 10.3 5 12.7 7M6 9.3c1.2-1 2.8-1 4 0" />
-                      </svg>
-                      <span className={styles.phoneBattery}>
-                        <span className={styles.phoneBatteryLevel} />
-                      </span>
-                      <span className={styles.phoneBatteryPct}>43</span>
-                    </span>
-                  </div>
-
-                  <div className={styles.phonePreviewSurface}>
-                    <SimulationPanel
-                      className={styles.simHero}
-                      composerText={composerText}
-                      current={current}
-                      isTypingComposer={isTypingComposer}
-                      litBars={litBars}
-                      networkState={networkState}
-                      onSignalChange={setSignal}
-                      showTypingBubble={showTypingBubble}
-                      signal={signal}
-                      sliderId="hero-network-quality"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+            {renderSimulationPhone(
+              `${styles.phoneMobile} ${heroMediaView === "app" ? styles.mediaPanelActive : styles.mediaPanelInactive}`,
+            )}
           </div>
 
           <div className={styles.landscape} aria-hidden="true">
@@ -770,8 +797,8 @@ export function FallbackGuideHome() {
                 <PersonaArrow />
               </span>
               <h3>…and that&apos;s you, too.</h3>
-              <p>Whoever relies on staying ready — get early access and carry it in your pocket.</p>
-              <span className={styles.personaGo}>Join early access →</span>
+              <p>Whoever relies on staying ready — apply now and get the right install path.</p>
+              <span className={styles.personaGo}>Apply now →</span>
             </Link>
           </div>
         </section>
@@ -858,9 +885,9 @@ export function FallbackGuideHome() {
           </svg>
 
           <div className={styles.ctaInner}>
-            <h2 className={styles.ctaTitle}>Join the waitlist</h2>
+            <h2 className={styles.ctaTitle}>Apply now</h2>
             <p className={styles.ctaLead}>
-              We&apos;ll send your platform&apos;s download link the moment access opens.
+              Start the active application flow and we&apos;ll review the right platform fit.
             </p>
 
             <form className={styles.signup} onSubmit={handleCtaSubmit}>
@@ -874,7 +901,7 @@ export function FallbackGuideHome() {
                   value={ctaEmail}
                 />
                 <button className={styles.ctaSubmit} type="submit">
-                  Get early access
+                  Apply now
                 </button>
               </div>
               <p className={styles.ctaNote}>We&apos;ll never spam you. Unsubscribe anytime.</p>
@@ -897,6 +924,9 @@ export function FallbackGuideHome() {
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
               <Link href="/communities">Communities</Link>
+              <a href="https://x.com/fallbackguide" rel="noreferrer" target="_blank">
+                @fallbackguide
+              </a>
             </nav>
             <span className={styles.footerLegal}>© 2026 FallbackGuide. Built for the disconnected.</span>
           </div>

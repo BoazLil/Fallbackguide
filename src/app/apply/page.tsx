@@ -5,13 +5,14 @@ import { ApplicantQuizForm } from "@/components/applicant-quiz-form";
 export const dynamic = "force-dynamic";
 
 type ApplyPageProps = {
-  searchParams?: {
+  searchParams?: Promise<{
     email?: string;
     platforms?: string;
-  };
+  }>;
 };
 
-export default function ApplyPage({ searchParams }: ApplyPageProps) {
+export default async function ApplyPage({ searchParams: pendingSearchParams }: ApplyPageProps) {
+  const searchParams = await pendingSearchParams;
   const initialEmail = searchParams?.email || "";
   const initialPlatforms = searchParams?.platforms
     ? searchParams.platforms
