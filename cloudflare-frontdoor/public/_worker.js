@@ -4,6 +4,7 @@ const privatePath = /^\/(backoffice|api|auth)(\/|$)/;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (["GET","HEAD"].includes(request.method) && url.pathname === "/googled334869ff7d1fc31.html") return new Response(request.method === "HEAD" ? null : "google-site-verification: googled334869ff7d1fc31.html",{headers:{"Content-Type":"text/html; charset=utf-8"}});
     if (["GET","HEAD"].includes(request.method) && url.pathname === "/robots.txt")
       return new Response("User-agent: *\nAllow: /\nDisallow: /backoffice\nDisallow: /api/\nSitemap: "+origin+"/sitemap.xml\n",{headers:{"Content-Type":"text/plain; charset=utf-8"}});
     if (["GET","HEAD"].includes(request.method) && url.pathname === "/sitemap.xml")
