@@ -4,6 +4,16 @@
   var id = 'G-RD6ZZECN3B', domain = 'fallbackguide.com', key = 'site-analytics-choice-v1';
   if (![domain, 'www.' + domain].includes(location.hostname) || /^\/(backoffice|admin|api)(\/|$)/.test(location.pathname) || window.__siteAnalyticsInitialized) return;
   window.__siteAnalyticsInitialized = true;
+  // Existing application links still prefill on the server. Remove the legacy
+  // email parameter from the address bar before the analytics script starts.
+  if (location.pathname === '/apply') {
+    const current = new URL(location.href);
+    if (current.searchParams.has('email')) {
+      current.searchParams.delete('email');
+      try { history.replaceState(history.state, '', current.href); }
+      catch (_) { return; }
+    }
+  }
   var choice = null, loaded = false;
   try { choice = localStorage.getItem(key); } catch (_) {}
   function start() {
@@ -13,10 +23,15 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', id, {allow_google_signals: false, allow_ad_personalization_signals: false});
+    window.gtag('config', id, {page_location: location.origin + location.pathname, page_referrer: document.referrer.split(/[?#]/)[0], allow_google_signals: false, allow_ad_personalization_signals: false});
     var tag = document.createElement('script'); tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(tag);
+    // The server has accepted the full application. No form fields or query data.
+    document.addEventListener('application-received', function () {
+      if (location.pathname !== '/apply' || choice !== 'yes' || window['ga-disable-' + id]) return;
+      window.gtag('event', 'generate_lead', {send_to:id, method:'early_access', page_location:location.origin + location.pathname});
+    }, {once:true});
   }
   function ui() {
     var spanish = document.documentElement.lang === 'es';

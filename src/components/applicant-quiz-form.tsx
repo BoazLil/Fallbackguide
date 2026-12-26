@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { consumeApplicationEmail } from "./application-prefill";
 
 type ApplicantQuizFormProps = {
   initialEmail?: string;
@@ -17,6 +18,11 @@ const platforms = ["iOS", "Android", "Desktop web"];
 const initialState: FormState = { status: "idle", message: "" };
 
 export function ApplicantQuizForm({ initialEmail = "", initialPlatforms = [] }: ApplicantQuizFormProps) {
+  const email = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const pending = consumeApplicationEmail();
+    if (pending && email.current && !email.current.value) email.current.value = pending;
+  }, []);
   const [state, setState] = useState<FormState>(initialState);
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(initialPlatforms);
 
@@ -52,6 +58,7 @@ export function ApplicantQuizForm({ initialEmail = "", initialPlatforms = [] }: 
         throw new Error(payload.message || "Unable to submit your application.");
       }
 
+      document.dispatchEvent(new Event("application-received"));
       form.reset();
       setSelectedPlatforms([]);
       setState({
@@ -81,7 +88,7 @@ export function ApplicantQuizForm({ initialEmail = "", initialPlatforms = [] }: 
         </label>
         <label>
           Email
-          <input defaultValue={initialEmail} name="email" placeholder="name@domain.com" required type="email" />
+          <input ref={email} defaultValue={initialEmail} name="email" placeholder="name@domain.com" required type="email" />
         </label>
       </div>
 

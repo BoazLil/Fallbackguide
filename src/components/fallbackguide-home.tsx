@@ -1,5 +1,7 @@
 "use client";
 
+import { rememberApplicationEmail } from "./application-prefill";
+
 import TakeawayPlan from "./TakeawayPlan";
 import Image from "next/image";
 import Link from "next/link";
@@ -428,7 +430,6 @@ export function FallbackGuideHome() {
 
   async function submitToApply(email: string) {
     const normalizedEmail = email.trim();
-    const params = new URLSearchParams();
 
     if (normalizedEmail) {
       try {
@@ -445,10 +446,10 @@ export function FallbackGuideHome() {
         // Redirect even if the lightweight capture fails so the full intake remains reachable.
       }
 
-      params.set("email", normalizedEmail);
+      rememberApplicationEmail(normalizedEmail);
     }
 
-    window.location.href = params.toString() ? `${applyPath}?${params.toString()}` : applyPath;
+    window.location.href = applyPath;
   }
 
   async function handleHeroSubmit(event: FormEvent<HTMLFormElement>) {
