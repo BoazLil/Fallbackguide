@@ -1,5 +1,6 @@
 "use client";
 
+import TakeawayPlan from "./TakeawayPlan";
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -909,7 +910,8 @@ export function FallbackGuideHome() {
           </div>
         </section>
 
-        <footer className={styles.footer}>
+        <TakeawayPlan />
+      <footer className={styles.footer}>
           <span className={styles.brand}>
             <span className={styles.footerMark}>
               <BookMark />
