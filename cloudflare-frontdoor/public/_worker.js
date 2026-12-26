@@ -1,5 +1,5 @@
 const origin = "https://www.fallbackguide.com";
-const publicPaths = ["/guides/seattle-preparedness-groups", "/", "/communities", "/privacy", "/terms"];
+const publicPaths = ["/communities/austin", "/communities/nyc", "/communities/seattle", "/guides/seattle-preparedness-groups", "/", "/communities", "/privacy", "/terms"];
 const privatePath = /^\/(backoffice|api|auth)(\/|$)/;
 export default {
   async fetch(request, env) {
@@ -16,7 +16,7 @@ export default {
 <p><b>Organizing a block?</b> Use the city’s neighborhood page for the current organizing program. Start with a conversation about how neighbors prefer to stay in touch.</p>
 <h2>A first message you can use</h2><blockquote>I live in the neighborhood and would like to learn how the group works. When is the next orientation, and is there a first-time volunteer role I could try?</blockquote>
 <p>Use a neighborhood name in your first message. Keep personal addresses and private contact lists out of public posts.</p>
-<p><a href="/communities/seattle">Return to the Seattle directory</a></p></main></html>`, {headers:{"Content-Type":"text/html; charset=utf-8"}});
+<p><a href="/communities/seattle">Return to the Seattle directory</a></p><p><a href="/communities">Browse local training options by city</a></p></main><script defer src="/site-analytics.js"></script></html>`, {headers:{"Content-Type":"text/html; charset=utf-8"}});
     }
     const response = await env.APP.fetch(request);
     if(response.status !== 200 || !["GET","HEAD"].includes(request.method) || privatePath.test(url.pathname) || !(response.headers.get("content-type")||"").includes("text/html")) return response;
