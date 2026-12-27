@@ -582,6 +582,10 @@ export function FallbackGuideHome() {
               <span>Off-grid travel</span>
             </div>
 
+            <p style={{maxWidth:"50ch",fontSize:"1rem",lineHeight:1.55,marginBottom:"1.1rem"}}>
+              Apply for app access with your device details and how you plan to use it.
+              Looking for a local group? <a style={{textDecoration:"underline"}} href="/communities">Browse groups without applying</a>.
+            </p>
             <form className={styles.signup} onSubmit={handleHeroSubmit}>
               <div className={styles.signupRow}>
                 <input

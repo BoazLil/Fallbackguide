@@ -80,6 +80,11 @@ export function CommunityDirectory() {
             — sorted by city, with the reliable open links kept separate from the ones that ask you to
             sign in.
           </p>
+          <div className="fd-lede" style={{fontSize:"1rem",lineHeight:1.6}}>
+            <strong>Can I join a group?</strong> Anyone can browse this directory. Each organizer sets its own rules.
+            Check the group’s location, age limits and training requirements before signing up.
+            <div style={{marginTop:".75rem"}}>Need an offline guide on your phone? <a style={{textDecoration:"underline"}} href="/apply">Apply for FallbackGuide app access</a>. This is separate from group membership.</div>
+          </div>
           <div className="fd-coord">SCOPE: 60 U.S. METROS · CATEGORIES: 6 · UPDATED: JULY 2026</div>
           <div className="fd-stats" aria-label="Directory stats">
             <article className="fd-stat-card">
