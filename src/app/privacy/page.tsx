@@ -10,6 +10,13 @@ export const metadata: Metadata = {
 
 const sections = [
   {
+    title: "Optional visit measurement",
+    body: [
+      "We keep a daily count of visible public pages viewed, without extra cookies. The counter stores only a total for each day and site. It does not save IP addresses, user identifiers, page paths or form details. Application and administration pages are excluded.",
+      "For US visitors this count starts by default unless declined. Elsewhere we wait for permission. The counter respects Global Privacy Control and Do Not Track. Google Analytics cookies require your permission. Choose Decline in the banner or reopen Cookie preferences in the footer to opt out of both going forward.",
+    ],
+  },
+  {
     title: "What this policy covers",
     body: [
       "This Privacy Policy explains how the FallbackGuide website handles information when you visit the site, request access, or use links to related platforms and services.",
@@ -85,7 +92,7 @@ export default function PrivacyPage() {
       intro="This page explains what information the FallbackGuide website collects, how it is used, and what happens when you submit an access request."
       sections={[...sections]}
       title="Privacy Policy"
-      updatedLabel="Effective date: July 7, 2026"
+      updatedLabel="Updated December 2026"
     />
   );
 }

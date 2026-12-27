@@ -1,7 +1,7 @@
 const origin = "https://www.fallbackguide.com";
 const publicPaths = ["/communities/austin", "/communities/nyc", "/communities/seattle", "/guides/seattle-preparedness-groups", "/", "/communities", "/privacy", "/terms"];
 const privatePath = /^\/(backoffice|api|auth)(\/|$)/;
-export default {
+const application = {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (["GET","HEAD"].includes(request.method) && url.pathname === "/googled334869ff7d1fc31.html") return new Response(request.method === "HEAD" ? null : "google-site-verification: googled334869ff7d1fc31.html",{headers:{"Content-Type":"text/html; charset=utf-8"}});
@@ -27,4 +27,97 @@ export default {
     }
     return rewrite.on('link[rel="canonical"]',{element(el){el.remove();}}).on("head",{element(el){el.append('<link rel="canonical" href="'+canonical+'">',{html:true});}}).transform(response);
   }
+};
+
+// Only aggregate counts are stored. Site is a fixed host configured by the deployment.
+const viewPath = '/_site/view';
+
+function eligible(request, site) {
+  const url = new URL(request.url);
+  const h = request.headers;
+  const ua = h.get('user-agent') || '';
+  return url.origin === 'https://www.' + site &&
+    !h.has('purpose') && !h.has('sec-purpose') &&
+    h.get('dnt') !== '1' && h.get('sec-gpc') !== '1' &&
+    !request.cf?.botManagement?.verifiedBot &&
+    /Mozilla\//i.test(ua) && !/bot|spider|crawl|headless|preview|monitor|lighthouse|puppeteer|playwright|selenium|slurp|facebookexternalhit/i.test(ua);
+}
+
+function publicDocument(request, site) {
+  const url = new URL(request.url);
+  const h = request.headers;
+  return eligible(request, site) && request.method === 'GET' &&
+    h.get('sec-fetch-mode') === 'navigate' && h.get('sec-fetch-dest') === 'document' &&
+    !/qa|debug|mts_20261226|test|preview/i.test([...url.searchParams].flat().join(' ')) &&
+    [...url.searchParams.keys()].every(key => /^(utm_(source|medium|campaign|content|term)|gclid|fbclid|ref|lang)$/i.test(key));
+}
+
+async function countView(request, bucket, site) {
+  const h = request.headers;
+  const us = request.cf?.country === 'US';
+  const mode = h.get('x-site-view');
+  const valid = request.method === 'POST' && eligible(request, site) &&
+    h.get('origin') === 'https://www.' + site && h.get('sec-fetch-site') === 'same-origin' &&
+    h.get('sec-fetch-mode') === 'same-origin' && h.get('sec-fetch-dest') === 'empty' &&
+    (mode === 'allow' || (us && mode === 'default')) &&
+    !new URL(request.url).search && (!request.body || h.get('content-length') === '0') && bucket;
+  if (valid) {
+    const key = 'analytics/v1/' + site + '/' + new Date().toISOString().slice(0,10) + '.json';
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const previous = await bucket.get(key);
+        const views = previous ? (await previous.json()).views : 0;
+        if (!Number.isSafeInteger(views) || views < 0 || views >= 200) break;
+        const onlyIf = previous ? {etagMatches: previous.etag} : {etagDoesNotMatch: '*'};
+        const result = await bucket.put(key, JSON.stringify({views:views+1}), {onlyIf});
+        if (result) break;
+      }
+    } catch { /* Analytics must not affect the page or expose storage details. */ }
+  }
+  return new Response(null, {status:204, headers:{'cache-control':'no-store'}});
+}
+
+const clientScript = `function visiblePage(us) {
+  let sent = false;
+  function count() {
+    if (sent || document.visibilityState !== 'visible' || document.prerendering || window.top !== window ||
+        navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
+        /(?:debug|qa|test)/i.test(location.hash)) return;
+    let consent;
+    try {
+      const stored = localStorage.getItem('site-analytics-choice-v1');
+      consent = window.__mtsAnalyticsChoice || (stored === 'yes' ? 'allow' : stored ? 'decline' : null);
+    } catch { return; }
+    if (consent !== 'allow' && !(us && !consent)) return;
+    sent = true;
+    fetch('/_site/view', {method:'POST', credentials:'omit', mode:'same-origin', redirect:'error',
+      referrerPolicy:'no-referrer', keepalive:true, headers:{'x-site-view':consent === 'allow' ? 'allow' : 'default'}
+    }).catch(()=>{});
+  }
+  document.addEventListener('visibilitychange',count);
+  window.addEventListener('mts-choice',count);
+  count();
+}`;
+
+function viewScript(us) {
+  return '<script>(' + clientScript + ')(' + (us ? 'true' : 'false') + ');</script>';
+}
+
+export default {
+  async fetch(request, env) {
+    const {pathname} = new URL(request.url);
+    const site = new URL(origin).hostname.slice(4);
+    if (pathname === viewPath) return countView(request, env.VIEWS, site);
+    const response = await application.fetch(request, env);
+    const allowed = pathname === '/' || pathname === '/communities' ||
+      (publicPaths.includes(pathname) && /^\/(guides|communities)\//.test(pathname));
+    if (!allowed || response.status !== 200 || !response.headers.get('content-type')?.includes('text/html')) return response;
+
+    // Never cache a visitor-specific decision or share it with a different region.
+    const outgoing = new Response(response.body, response);
+    outgoing.headers.set('Cache-Control','private, no-store');
+    if (!publicDocument(request, site)) return outgoing;
+    const html = viewScript(request.cf?.country === 'US');
+    return new HTMLRewriter().on('body', {element(el) {el.append(html,{html:true});}}).transform(outgoing);
+  },
 };
