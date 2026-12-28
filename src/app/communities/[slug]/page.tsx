@@ -9,11 +9,11 @@ export function generateStaticParams() {
 
 const regional: Record<string, {title:string; intro:string; label:string; url:string; question:string}> = {
   austin: {
-    title: "Austin preparedness groups and local training",
-    intro: "Start with Austin Emergency Management. Ready Together is a 90-minute introduction for households and neighbors. The city also lists multi-day Community Emergency Response Team (CERT) training for people who want hands-on practice.",
+    title: "Austin preparedness groups: Ready Together or CERT?",
+    intro: "Choose Austin’s free Ready Together class for household basics or multi-day CERT training for hands-on practice. Check the city’s schedule before you register.",
     label: "Compare Austin classes and registration",
     url: "https://www.austintexas.gov/ready-central-texas/education-and-training",
-    question: "If you want a group that meets regularly, ask the organizer which neighborhood teams welcome visitors after the class. Check the year on the registration page before making plans."
+    question: "Bringing a neighbor? Ready Together covers what to keep in a kit and how to make a plan together. For Community Emergency Response Team (CERT) training, check that you can attend all sessions. If the last listed class has passed, use the city’s training request form to ask about the next one."
   },
   nyc: {
     title: "NYC preparedness groups and volunteer training",
